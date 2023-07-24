@@ -3,8 +3,6 @@
 - [Introduction](#introduction)
 - [Installation](#installation)
 - [Usage](#usage)
-  - [Getting Started](#getting-started)
-  - [Advanced Features](#advanced-features)
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
 
@@ -40,17 +38,9 @@ See the appropriate section for workflows for each interface option(s):
 
 Also see more information at the API Documentation page [here](https://rjbalikian.github.io/SPRIT-HVSR/main.html).
 
-### Getting Started
-
-Provide step-by-step instructions on how to get started with your software. Include basic usage examples or screenshots if necessary.
-
-### Advanced Features
-
-Cover more advanced features or functionality of your software. Explain how users can leverage these features to enhance their experience.
-
 ## Troubleshooting
 
-Address common issues and provide troubleshooting tips. Include frequently asked questions (FAQs) if applicable.
+This package is still a work in progress. Any feedback is appreciated, but may not be able to be implemented. Please use the Issues tab to report any issues.
 
 ## License
 
