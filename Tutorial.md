@@ -1,7 +1,7 @@
 # Outline
 The following basic steps are used when processing HVSR Data using SPRIT HVSR:
 * Input parameters (including filenames)
-* Read Data
+* Read Metadata and Data
 * Generate Probabilistic Power Spectral Densities
 * Remove Noise (if needed) and handle gaps
 * Generate and Calculate H/V ratios
@@ -10,6 +10,7 @@ The following basic steps are used when processing HVSR Data using SPRIT HVSR:
 
 # Input parameters
 The very first step of data processing using SPRIT is to input the parameters of interest. The code snippet below shows the input_params() function and its default values.
+## sprit.input_params()
 ```python
 hvsr_inputs = input_params(dataPath, #Datapath is the filepath(s) to the data
                         site='HVSR Site', #This is a string for your site name, for your reference
@@ -31,3 +32,27 @@ hvsr_inputs = input_params(dataPath, #Datapath is the filepath(s) to the data
                         hvsr_band = [0.4, 40] #Frequency band within which to analyze data
                         )
 ```
+
+# Read Metadata and Data
+## sprit.get_metadata()
+
+## sprit.fetch_data()
+
+## sprit.trim_data()
+
+# Generate Probabilistic Power Spectral Densities
+## sprit.generate_ppsds()
+
+# Remove Noise (if needed) and handle gaps
+## sprit.remove_noise()
+
+# Generate and Calculate H/V ratios
+## sprit.process_hvsr()
+
+# Find peaks in H/V Curve(s)
+## sprit.check_peaks()
+
+# Analyze and export
+## sprit.hvplot()
+
+## sprit.print_report()
