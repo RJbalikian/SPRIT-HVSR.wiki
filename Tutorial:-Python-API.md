@@ -64,6 +64,18 @@ hvsr_data = sprit.fetch_data(
 ```
 
 ## sprit.trim_data()
+trim_data() is used to manually trim data in a dictionary containing hvsr information read from fetch_data. 
+
+This function can from the fetch_data() function itself, if an output is specified using the _trim_dir_ parameter.
+```python
+hvsr_data['stream'] = sprit.trim_data(
+    params, # Dictionary of input parameters, originally specified using input_params()
+    stream=None, # Stream object, if desired to manually specify stream (rather than read in from the params['stream'] value)
+    export_dir=None, # Directory to export trimmed data
+    export_format=None, #Format in which to export trimmed data (mseed by default)
+    **kwargs #kwargs used by [obspy.core.stream.Stream.trim()](https://docs.obspy.org/packages/autogen/obspy.core.stream.Stream.trim.html) method
+```
+Returns a trimmed obspy.Stream object
 
 # Generate Probabilistic Power Spectral Densities
 ## sprit.generate_ppsds()
