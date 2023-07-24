@@ -133,19 +133,94 @@ hvsr_data['stream'] = sprit.trim_data(
 ```
 Returns a trimmed ObsPy Stream object
 
+# Remove Noise (if needed) and handle gaps
+Data gaps are handled automatically with SPRIT. Gaps in data can cause issues with the Obspy interface, which uses a numpy masked array to indicate where data does not exist. However, many Obspy functions cannot handle masked arrays, so raise errors if data with gaps is read in.
+In the SPRIT pacakge, where gaps need to be addressed, the data are split into separate traces between all gaps (using the stream.split() method in Obspy), then recombined back into 3 traces for their appropriate channel (using the stream.merge() method in Obspy). By default, the _skip_on_gaps_ parameter in the obspy.signal.spectral_estimation.PPSD() function is set to True. One of the leading papers on HVSR uses the equivalent of skip_on_gaps=False, which fills gaps with a 0 value, resulting in outlier PPSDs that will likely need to be dealt with. However, skip_on_gaps=True also often produces outlier PPSDs (though not as many).
+## sprit.remove_noise()
+```python
+hvsr_data = sprit.remove_noise(
+    input, #Input object, usually dictionary output from fetch_data()
+    kind='auto', #What kind of noise removal to use. See [API Documentation](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.remove_noise) for options
+    sat_percent=0.995, #If _kind_='saturation threshold' (or 'auto'), value (percentage, out of 1) to use as saturation threshold
+    noise_percent=0.80, #If _kind_=;noise threshold' (or 'auto'), value (percentage, out of 1) to use as noise percentage
+    sta=2, #if _kind_='antitrigger' (or 'auto'), short-term-average window size (in seconds) to use
+    lta=30, #if _kind_='antitrigger' (or 'auto'), long-term-average window size (in seconds) to use
+    stalta_thresh=[0.5,5], #if _kind_='antitrigger' (or 'auto'), lower and upper stalta threshold values to use
+    warmup_time=0, #if _kind_='warmup' or 'buffer', time at start of stream to remove for instrument warmup
+    cooldown_time=0, #if _kind_='cooldown' or 'buffer', time at end of stream to remove for instrument cooldown
+    min_win_size=1 #minimum window size (in seconds) to use for valid (not noise) window
+    )
+```
+Returns a dictionary like hvsr_data, if dictionary input
+
+Can also be used with an obspy stream, in which case it will return an obspy stream
+
 # Generate Probabilistic Power Spectral Densities
 ## sprit.generate_ppsds()
-
-# Remove Noise (if needed) and handle gaps
-## sprit.remove_noise()
+```python
+hvsr_data = sprit.generate_ppsds(
+    params, #Input parameters, output from fetch_data() or remove_noise()
+    remove_outliers=True, # Whether to remove outlier ppsds after processing
+    outlier_std=3, #Standard devition to use to remove outlier ppsds, if remove_outliers=True
+    verbose=False, #Whether to print processing information to terminal
+    **ppsd_kwargs #keyword arguments that will be directly passed to obspy.signal.spectral_estimation.PPSD()
+    )
+```
+Returns a dictionary like hvsr_data, with much more ppsd information. 
 
 # Generate and Calculate H/V ratios
 ## sprit.process_hvsr()
 
+```python
+hvsr_data = sprit.process_hvsr(
+    params, #Input dictionary, as output from generate_ppsds()
+    method=3, #Method to use for combining horizontal components (see [API Documentation](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.process_hvsr))
+    smooth=True, #Whether to smooth output H/V Curve
+    freq_smooth='konno ohmachi', #Type of smoothing to use along frequency axis before processing
+    f_smooth_width=40, #Parameter used by _freq_smooth_ to indicate how much smoothing to do (values mean different things depending on type of smoothing used)
+    resample=True, #Whether to resample the output H/V curve to add more resolution
+    remove_outlier_curves=True, #Whether to remove outlier H/V curves
+    outlier_curve_std=1.75, #Standard deviation to use for outlier curve removal, if _remove_outlier_curves_=True
+    verbose=False #Whether to print information about processing to terminal
+    )
+```
+Returns a dictionary like _params_, but with H/V curve information.
+
 # Find peaks in H/V Curve(s)
-## sprit.check_peaks()
+## sprit.check_peaks(
+
+```python
+sprit.check_peaks(
+    hvsr_dict, #Input dictionary, output from process_hvsr()
+    hvsr_band=[0.4, 40], #Final hvsr_band to use for peak search (can be smaller than original hvsr_band used for processing)
+    peak_water_level=1.8 #Peak value to use to get rid of peaks resulting from water table (?)
+    )
+```
+Returns dictionary like hvsr_dict, but with additional ['Best Peak'] key with only information about the best picked peak
 
 # Analyze and export
 ## sprit.hvplot()
+sprit.hvplot(
+    hvsr_dict, #Input dictionary, as output from check_peaks()
+    kind='HVSR', #String containing formatting for types of charts to use and what to include. See [Examples: HVPlot](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Examples:-HVPlot) or [API Documentation](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.hvplot) for details
+    use_subplots=True, #Whether to separate the charts into subplots (True) or separate figures (False)
+    xtype='freq', #Not currently used, only frequency is supported (not period)
+    fig=None, #Used to specify an existing figure to use for the chart, if desired
+    ax=None, #Used to specify an existing axis to use for the chart, if desired
+    return_fig=False, #Whether to return the figure
+    save_dir=None, #Directory to save figure (not currently used)
+    save_suffix='', #Suffix to use when saving figure (not currently used)
+    show=True, #Whether to show the chart (True), or just process/export it
+    **kwargs #Keyword arguments to use, varies depending on which type of chart is being used (see _kind _parameter)
+    )
+Returns figure if _return_fig_=True.
 
 ## sprit.print_report()
+```python
+sprit.print_report(
+    hvsr_data, #Dictionary with H/V data to work with (output from check_peaks())
+    export='', #Where to export report (not yet implemented)
+    format='print', #Format of report (currently only 'print' and 'csv' implemented)
+    save_figs=None #Not currently used
+    )
+```
