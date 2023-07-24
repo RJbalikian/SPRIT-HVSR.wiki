@@ -8,6 +8,57 @@ The following basic steps are used when processing HVSR Data using SPRIT HVSR:
 * Find peaks in H/V Curve(s)
 * Analyze and export
 
+# Simple example workflow
+```python
+dPath = r"path/to/data.mseed"
+input_parameters = sprit.input_params(
+    dataPath=dPath
+    metaPath = '', #not specified, will use default, packaged data for Raspberry Shake
+    site='HVSR Site of Interest',
+    station='ABC12'
+    instrument='RS' #can also use 'Raspberry Shake' to indicate raspberry shake is being used
+    channels=['EHZ', 'EHN', 'EHE'], #These are the channels used by raspberry shake
+    lon = -88.2290526,
+    lat =  40.1012122,
+    elevation = 755
+    hvsr_band=[0.4,40] #Will only process data between 0.4 Hz and 40Hz
+    )
+#Get metadata and data
+input_parameters= sprit.get_metadata(input_parameters) #Using Raspberry Shake, so it will be default read in the packaged Raspberry Shake metadata
+hvsr_data = sprit.fetch_data(params=input_parameters, source='file') #source=file means we already have a single file just to read in with all 3 channels
+
+#Remove 'noisy' data from large amplitude transients, for example
+hvsr_data = sprit.remove_noise(input=hvsr_data, kind='auto') #automatically removes bad windows (see API for more details)
+
+#Generate the Probabilistic Power Spectral Density data using Obspy
+hvsr_dict= sprit.generate_ppsds(params=hvsr_dict, 
+    stream=hvsr_dict['stream'], 
+    ppsd_length=20, #How long each processing window should be, in seconds for each individual HVSR curve
+    overlap=0.1, #How much to overlap each processing window
+    period_step_octaves=0.5, #How much to discretize the period/frequency steps (lower value = higher resolution along the frequency/period axis)
+    remove_outliers=True, #Whether to remove hvsr curves that are obviously bad after generating PPSDs
+    outlier_std=1.5)
+
+#Calculate the H/V data from the PPSDS
+hvsr_dict = sprit.process_hvsr(params=hvsr_dict, 
+    method=4, #Which method should be used to combine the horizontal (E and N, usually) components
+    freq_smooth=False, #Whether to smooth the input PPSDS along the frequency/period axis before processing
+    resample=False, #Whether to resample the H/V curve along the frequency/period axis after processing
+    smooth=3, #Whether to smooth the H/V curve along the frequency/period axis after processing
+    remove_outlier_curves=False #Whether to remove outlier curves after processing
+    )
+
+#Find the best peak in the H/V curve
+hvsr_dict = sprit.check_peaks(hvsr_dict=hvsr_dict)
+
+#Visualize and analyze processed data
+print(hvsr_dict['Best Peak']) #Print information about the best peak identified by SPRIT to terminal
+sprit.hvplot(hvsr_dict, 
+    kind='hvsr p t ann c+ p ann spec', #Input string specifying which plots to plot and what to include on them. See [hvplot documentation](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.hvplot)
+    cmap='turbo', 
+    peak_plot=False)
+```
+
 # Input parameters
 The very first step of data processing using SPRIT is to input the parameters of interest. The code snippet below shows the input_params() function and its default values.
 ## sprit.input_params()
