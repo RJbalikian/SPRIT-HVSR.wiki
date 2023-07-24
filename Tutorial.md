@@ -12,7 +12,7 @@ The following basic steps are used when processing HVSR Data using SPRIT HVSR:
 The very first step of data processing using SPRIT is to input the parameters of interest. The code snippet below shows the input_params() function and its default values.
 ## sprit.input_params()
 ```python
-hvsr_inputs = input_params(dataPath, #Datapath is the filepath(s) to the data
+hvsr_inputs = sprit.input_params(dataPath, #Datapath is the filepath(s) to the data
                         site='HVSR Site', #This is a string for your site name, for your reference
                         network='AM', #Network name, using the International Federation of Digital Seismograph Networks (FDSN) naming standards
                         station='RAC84', #Station name, using the International Federation of Digital Seismograph Networks (FDSN) naming standards
@@ -46,8 +46,21 @@ hvsr_params = sprit.get_metadata(
                    )
 ```
 
-
 ## sprit.fetch_data()
+Based on the data in the input dictionary, this function will read in the actual data, and structure the data appropriately.
+
+SPRIT uses ObsPy to manage data input/output and manipulation. The specified data must be compatible with obspy, and the output data will be in an Obspy Stream format.
+```python
+hvsr_data = sprit.fetch_data(
+    params, #Dictionary containing appropriate parameters
+    inv=None, #Inventory file. ONLY NEEDED IF NOT ALREAY CONTAINED IN THE DICTIONARY SPECIFIED IN THE _params_ PARAMETER
+    source='file', #The type of source from which the data is being read (can be 'file', 'raw', 'dir', or 'batch' (see [API Documentation](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.fetch_data)))
+    trim_dir=None, #Directory to export data trimmed to specified start/end times (in case file is larger, but analysis only takes place over subset)
+    export_format='mseed', #Format for export, if trim_dir is not None
+    detrend='spline', #Type of detrending to implement on data. detrend=False, will not detrend. Otherwise, see documentation for [SPRIT](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.fetch_data) and [ObsPy](https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.detrend.html))
+    detrend_order=2 #Used with the obspy detrend method, as appropriate)
+
+```
 
 ## sprit.trim_data()
 
