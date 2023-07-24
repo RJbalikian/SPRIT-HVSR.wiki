@@ -13,24 +13,24 @@ The very first step of data processing using SPRIT is to input the parameters of
 ## sprit.input_params()
 ```python
 hvsr_inputs = sprit.input_params(dataPath, #Datapath is the filepath(s) to the data
-                        site='HVSR Site', #This is a string for your site name, for your reference
-                        network='AM', #Network name, using the International Federation of Digital Seismograph Networks (FDSN) naming standards
-                        station='RAC84', #Station name, using the International Federation of Digital Seismograph Networks (FDSN) naming standards
-                        loc='00', #Location, using the FDSN naming standards
-                        channels=['EHZ', 'EHN', 'EHE'], #channel names, using the FDSN naming standards
-                        acq_date=str(datetime.datetime.now().date()), #Date of acquisition
-                        starttime = '00:00:00.00', #Start time of site data, especially important for Raspberry Shake or other long streams
-                        endtime = '23:59:59.999', #Start time of site data, especially important for Raspberry Shake or other long streams
-                        tzone = 'UTC', #Timezone of starttime and endtime
-                        dst = True, #Whether time is daylight savings DEPECRATED
-                        lon = -88.2290526, #Longitude (or xcoord) of seismometer at site
-                        lat =  40.1012122, #Latitude (or ycoord) of seismometer at site
-                        elevation = 755, #Elevation (or zcoord) of seismometer at site
-                        depth = 0, #Depth of seismometer at site
-                        instrument = 'Raspberry Shake', #Instrument being used
-                        metaPath = '', #Path to metadata (Poles and Zeros needed for PPSD step)
-                        hvsr_band = [0.4, 40] #Frequency band within which to analyze data
-                        )
+    site='HVSR Site', #This is a string for your site name, for your reference
+    network='AM', #Network name, using the International Federation of Digital Seismograph Networks (FDSN) naming standards
+    station='RAC84', #Station name, using the International Federation of Digital Seismograph Networks (FDSN) naming standards
+    loc='00', #Location, using the FDSN naming standards
+    channels=['EHZ', 'EHN', 'EHE'], #channel names, using the FDSN naming standards
+    acq_date=str(datetime.datetime.now().date()), #Date of acquisition
+    starttime = '00:00:00.00', #Start time of site data, especially important for Raspberry Shake or other long streams
+    endtime = '23:59:59.999', #Start time of site data, especially important for Raspberry Shake or other long streams
+    tzone = 'UTC', #Timezone of starttime and endtime
+    dst = True, #Whether time is daylight savings DEPECRATED
+    lon = -88.2290526, #Longitude (or xcoord) of seismometer at site
+    lat =  40.1012122, #Latitude (or ycoord) of seismometer at site
+    elevation = 755, #Elevation (or zcoord) of seismometer at site
+    depth = 0, #Depth of seismometer at site
+    instrument = 'Raspberry Shake', #Instrument being used
+    metaPath = '', #Path to metadata (Poles and Zeros needed for PPSD step)
+    hvsr_band = [0.4, 40] #Frequency band within which to analyze data
+    )
 ```
 
 # Read Metadata and Data
@@ -41,9 +41,9 @@ The Poles and Zeros data for Raspberry Shake v7 data is included as a resource f
 ```python
 # This will return a dictionary that is a copy of the input dictionary, plus an additional 'inv' key (for inventory) with the metadata
 hvsr_params = sprit.get_metadata(
-                   params, #This is the dictionary output from the input_params() function. 
-                   write_path='' #Path to write inventory file with updated information from input_params(), if desired (not required)
-                   )
+    params, #This is the dictionary output from the input_params() function. 
+    write_path='' #Path to write inventory file with updated information from input_params(), if desired (not required)
+    )
 ```
 
 ## sprit.fetch_data()
@@ -58,7 +58,8 @@ hvsr_data = sprit.fetch_data(
     trim_dir=None, #Directory to export data trimmed to specified start/end times (in case file is larger, but analysis only takes place over subset)
     export_format='mseed', #Format for export, if trim_dir is not None
     detrend='spline', #Type of detrending to implement on data. detrend=False, will not detrend. Otherwise, see documentation for [SPRIT](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.fetch_data) and [ObsPy](https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.detrend.html))
-    detrend_order=2 #Used with the obspy detrend method, as appropriate)
+    detrend_order=2 #Used with the obspy detrend method, as appropriate
+    )
 
 ```
 
