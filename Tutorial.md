@@ -10,7 +10,7 @@ The following basic steps are used when processing HVSR Data using SPRIT HVSR:
 
 # Input parameters
 The very first step of data processing using SPRIT is to input the parameters of interest. The code snippet below shows the input_params() function and its default values.
-'''python
+```python
 hvsr_inputs = input_params(dataPath, #Datapath is the filepath(s) to the data
                         site='HVSR Site', #This is a string for your site name, for your reference
                         network='AM', #Network name, using the International Federation of Digital Seismograph Networks (FDSN) naming standards
@@ -30,4 +30,4 @@ hvsr_inputs = input_params(dataPath, #Datapath is the filepath(s) to the data
                         metaPath = '', #Path to metadata (Poles and Zeros needed for PPSD step)
                         hvsr_band = [0.4, 40] #Frequency band within which to analyze data
                         )
-'''
+```
