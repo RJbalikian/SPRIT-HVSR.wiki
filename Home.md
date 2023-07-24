@@ -22,8 +22,10 @@ That version is intended to read data from the IRIS Data Management Center (DMC)
 For guidelines on acquisition, processing, and interpration of H/V data, see: http://sesame.geopsy.org/Papers/HV_User_Guidelines.pdf.
 
 ## Installation
-
-Explain how users can install your software, including any prerequisites or system requirements.
+SpRĪT is packaged in the pypi package respository. In order to install the latest version, simply use:
+`pip install sprit`
+SpRĪT is still a work-in-progress. If sprit is already installed and/or you would like to ensure you have the most up-to-date release, use:
+`pip install sprit --upgrade`
 
 ## Usage
 
