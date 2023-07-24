@@ -31,6 +31,12 @@ SpRĪT is still a work-in-progress. If sprit is already installed and/or you wou
 `pip install sprit --upgrade`
 
 ## Usage
+SpRĪT can be used directly using a python API, using a graphical user interface (GUI), or using a command-line interface (CLI).
+
+See the appropriate section for workflows for each interface option(s):
+* 
+* 
+* 
 
 ### Getting Started
 
