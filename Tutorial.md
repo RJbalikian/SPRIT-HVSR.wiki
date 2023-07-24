@@ -34,7 +34,18 @@ hvsr_inputs = input_params(dataPath, #Datapath is the filepath(s) to the data
 ```
 
 # Read Metadata and Data
+In some cases, the metadata (specifically, the Poles and Zeros information that is needed for the PPSD processing) is not contained in the main data file. This is true for any mseed file, for example. In this case, the needed data may be contained in a separate file in, for example, a StationXML format. If this is the case, the get_metadata() function will need to be run or the rest of the processing will not work.
+
+The Poles and Zeros data for Raspberry Shake v7 data is included as a resource for the SPRIT package, and will be read in by default if Raspberry Shake is selected as an instrument and no metadata path is specified.
 ## sprit.get_metadata()
+```python
+# This will return a dictionary that is a copy of the input dictionary, plus an additional 'inv' key (for inventory) with the metadata
+hvsr_params = sprit.get_metadata(
+                   params, #This is the dictionary output from the input_params() function. 
+                   write_path='' #Path to write inventory file with updated information from input_params(), if desired (not required)
+                   )
+```
+
 
 ## sprit.fetch_data()
 
