@@ -200,6 +200,7 @@ Returns dictionary like hvsr_dict, but with additional ['Best Peak'] key with on
 
 # Analyze and export
 ## sprit.hvplot()
+```python
 sprit.hvplot(
     hvsr_dict, #Input dictionary, as output from check_peaks()
     kind='HVSR', #String containing formatting for types of charts to use and what to include. See [Examples: HVPlot](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Examples:-HVPlot) or [API Documentation](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.hvplot) for details
@@ -213,6 +214,7 @@ sprit.hvplot(
     show=True, #Whether to show the chart (True), or just process/export it
     **kwargs #Keyword arguments to use, varies depending on which type of chart is being used (see _kind _parameter)
     )
+```
 Returns figure if _return_fig_=True.
 
 ## sprit.print_report()
