@@ -26,7 +26,7 @@ The parsing of this plot_type specification string is done in the following way:
   * HVSR plot: the main plot of the HVSR curve.
   * Component: the plot of the spectral power of each the 3 components of the measurement: Vertical (Z), East (E), and North (N). This plot may be superimposed on the HVSR plot or plotted separately (see below for details).
   * Spectrogram: a plot of the "spectrogram" of the amplitude of the H/V ratio over time, divided into windows of length `ppsd_length` (called in the generate_ppsds() function)
-* After each plot type specification comes the customization parameters. The customization parameters are explained below. If the parameter appears in :
+* Customization parameters are placed in the string immediately after the chart it should be applied to. The customization parameters are explained below. If the parameter appears in :
   * HVSR [can also use 'hv' or 'h'] - case insensitive
     * p: shows a vertical line at the "best" peak as calculated on the HVSR curve
     * ann: annotates the "best" peak on the HVSR Curve (displays a text box with the frequency of that peak)
