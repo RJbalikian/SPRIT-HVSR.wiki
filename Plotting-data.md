@@ -77,6 +77,5 @@ All three of these plotting methods could be amended by passing plot_type with a
 
 `plot_type = 'HVSR ann p C SPEC'`
 
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/0365a5ea-0622-466b-a4dc-aaf3e8e31097)
-
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/7cce0316-b7fd-43f4-9a1c-5f9ba6efe2d0)
 
