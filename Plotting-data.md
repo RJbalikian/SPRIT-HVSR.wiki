@@ -51,7 +51,7 @@ The plot() method is called on an existing HVSRData or HVSRBatch object, unlike 
 
 For example:
 ```python
-hvsrData = sprit.run(datapath='1', source='sample')
+hvsrData = sprit.run(datapath='sample', source='file')
 
 #These will all produce the same plot:
 #This is the plot() method called on a sprit data object
