@@ -1,0 +1,2 @@
+# Introduction
+Batch mode is used to process multiple HVSR sites at once. Because it is working on multiple sites, if one site fails to process for some reason, it will continue to work on the other sites and stop processing the one that failed. The processing status of each site can be accessed using [Processing status] key or attribute of the resulting HVSRBatch object.
