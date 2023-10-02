@@ -9,7 +9,11 @@ The following basic steps are used when processing HVSR Data using SPRIT HVSR:
 * Analyze and export
 
 # Simple example workflow: sprit.run()
-The `sprit` package is designed to be easily run with minimum inputs. If you have an existing seismic data file that does not need to be trimmed, edited, or have noise removed in any way, you can simply use `sprit.run(datapath='/path/to/file.mseed')`. Even if you do not have data, you can experiment with the features using the provided sample data. There are a handful of sample files included (6 at the time of writing), and they may be accessed simply by using the string "sample" or "sample1" as the datapath parameter (replace 1 with any number 1-6).
+The `sprit` package is designed to be easily run with minimum inputs. If you have an existing seismic data file that does not need to be trimmed, edited, or have noise removed in any way, you can simply use:
+```python
+sprit.run(datapath='/path/to/file.mseed')```
+
+Even if you do not have data ready to go, you can experiment with the features using the provided sample data. There are a handful of sample files included (6 at the time of writing), and they may be accessed simply by using the string "sample" or "sample1" as the _datapath_ parameter (replace 1 with any number 1-6).
 
 The simplest way to do this is:
 ```python
@@ -23,7 +27,7 @@ hvsrData = sprit.run(datapath="sample2", report_format=['plot', 'print'])
 ```
 
 ```python
-#Method 2: run methods on the hvsrData variable itself
+#Method 2: use the get_report() method on the hvsrData variable itself
 hvsrData = sprit.run(datapath="sample2")
 hvsrData.get_report(report_format=['plot', 'print'])
 
@@ -32,7 +36,7 @@ hvsrData.get_report(report_format=['plot', 'print'])
 The sample data can also be used in batch mode with the following code:
 
 ```python
-hvsrBatchData = sprit.run(datapath="sample2", source='batch') #In the code above, source was set to the default value: source='file'
+hvsrBatchData = sprit.run(datapath="sample", source='batch') #In the code above, source was set to the default value: source='file'
 hvsrData.get_report(report_format='print') #This will display a series of reports
 ```
 
