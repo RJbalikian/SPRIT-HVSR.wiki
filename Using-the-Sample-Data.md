@@ -28,7 +28,7 @@ In batch mode, if you would like to see the csv table, set `verbose=True`:
 batch_data = sprit.run(datapath='sample', source='batch', verbose=True) #source='batch' must be specified explicitly for batch mode.
 ```
 
-Here is a sample csv file/table. 
+Here is a sample csv file/table. When not using sample data, the _datapath_ parameter should be set either to a filepath for a file that can be read using pandas.read_csv() or directly to a pandas.DataFrame().
 
 | datapath | site | source | acq_date | starttime | endtime | tzone | xcoord | ycoord | elevation | input_crs |
 |----------|------|--------|----------|-----------|---------|-------|--------|--------|-----------|-----------|
@@ -38,3 +38,5 @@ Here is a sample csv file/table.
 | /home/fpath/... | SampleHVSRSite4 | file | 7/18/2023 | 16:09 | 16:29 | UTC        |          |        |       |           | 
 | /home/fpath/... | SampleHVSRSite5 | file | 7/18/2023 | 16:39 | 17:00 | US/Eastern |           |        |       |           |
 | /home/fpath/... | SampleHVSRSite6 | file | 7/11/2023 | 15:10 | 15:28 | UTC        |           |        |       |           |
+
+Note that not every cell is filled. In this case, sprit will use the default value for that parameter.
