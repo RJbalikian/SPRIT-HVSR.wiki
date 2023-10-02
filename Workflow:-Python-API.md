@@ -43,6 +43,23 @@ hvsrData.get_report(report_format='print') #This will display a series of report
 
 For more information on how to use the sample data, see the Using Sample Data wiki page.
 
+The `sprit.run()` command takes as inputs any of the keyword parameters of the functions specified below (see the API documentation for these functions for more information about their parameters. Or, if you use `verbose=True` in the `sprit.run()` function, it will print each function and the parameters that were passed to them):
+
+The sprit.run() function calls the following functions. This is also the recommended order/set of functions to run to process HVSR using SpRIT. Links to the API documentation for each function are given below
+
+| Function | Description |
+|----------|-------------|
+| [input_params()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.input_params) | The datapath parameter of input_params() is the only required variable, though others may also need to be called for your data to process correctly |
+| [fetch_data()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.fetch_data)| the source parameter of fetch_data() is the only explicit variable in the sprit.run() function aside from datapath and verbose. Everything else gets delivered to the correct function via the kwargs dictionary |
+| [remove_noise()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.remove_noise) | by default, the kind of noise removal is remove_method='auto'. See the remove_noise() documentation for more information. If remove_method is set to anything other than one of the explicit options in remove_noise, noise removal will not be carried out. |
+| [generate_ppsds()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.generate_ppsds) | generates ppsds for each component, which will be combined/used later. Any parameter of [obspy.signal.spectral_estimation.PPSD()](https://docs.obspy.org/packages/autogen/obspy.signal.spectral_estimation.PPSD.html) may also be used as a parameter to this function |
+| [process_hvsr()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.process_hvsr) | This is the main function processing the hvsr curve and statistics. The hvsr_band parameter sets the frequency spectrum over which these calculations occur. |
+| [check_peaks()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.check_peaks) | This is the main function that will find and 'score' peaks to get a best peak. The parameter peak_freq_range can be set to limit the frequencies within which peaks are checked and scored. |
+| [get_report()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.get_report) | This is the main function that will print, plot, and/or save the results of the data. |
+| [export_data()](https://rjbalikian.github.io/SPRIT-HVSR/sprit_hvsr.html#sprit.sprit_hvsr.export_data) | this function exports the final data output as a pickle file (by default, this pickle object has a .hvsr extension). This can be used to read data back into SpRIT without having to reprocess data. |
+
+
+
 
 # Example workflow: Running functions individually
 Assuming the input data is correctly specified, this code can be used to rapidly and fully process an HVSR site.
