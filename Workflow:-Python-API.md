@@ -41,7 +41,7 @@ hvsrBatchData = sprit.run(datapath="sample", source='batch') #In the code above,
 hvsrData.get_report(report_format='print') #This will display a series of reports
 ```
 
-For more information on how to use the sample data, see the Using Sample Data wiki page.
+For more information on how to use the sample data, see the [Using the Sample Data](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Using-the-Sample-Data) wiki page.
 
 The `sprit.run()` command takes as inputs any of the keyword parameters of the functions specified below (see the API documentation for these functions for more information about their parameters. Or, if you use `verbose=True` in the `sprit.run()` function, it will print each function and the parameters that were passed to them):
 
