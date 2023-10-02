@@ -11,7 +11,8 @@ The following basic steps are used when processing HVSR Data using SPRIT HVSR:
 # Simple example workflow: sprit.run()
 The `sprit` package is designed to be easily run with minimum inputs. If you have an existing seismic data file that does not need to be trimmed, edited, or have noise removed in any way, you can simply use:
 ```python
-sprit.run(datapath='/path/to/file.mseed')```
+sprit.run(datapath='/path/to/file.mseed')
+```
 
 Even if you do not have data ready to go, you can experiment with the features using the provided sample data. There are a handful of sample files included (6 at the time of writing), and they may be accessed simply by using the string "sample" or "sample1" as the _datapath_ parameter (replace 1 with any number 1-6).
 
