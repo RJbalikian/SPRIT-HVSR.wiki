@@ -1,1 +1,10 @@
-[in progress]
+# Introduction
+The sprit package was designed to work with Raspberry Shake Data from RS3D instruments (3 component seismometers). The below procedure has been tested and works with these instruments, but may need to be modified depending on the specifics of your instrument and/or system.
+
+# Field procedure
+Since you will likely be doing field deployment of the Raspberry Shake, one of the most important aspects of collecting the data will be an adequate and portable power supply. This can be done through a number of methods. Two common methods are 1) to convert a DC battery source to AC and use the provided AC power supply, or 2) to create a converter from whatever the voltage of your battery source is to the 5.1 Volts (at approximately 2.5-3.0 Amps) needed to power the Shake. Neither is a simple procedure. You will also need a GPS unit as provided by the Raspberry Shake team. This does not (currently) record the devices location (so this will need to be done separately) but syncs the time to UTC time. You will need to record the date and time (in UTC, or sprit can convert for you later) of your recording. This (specifying UTC date and time) is the only way to correlate the data you collected with the site of interest.
+
+# Raspberry shake settings
+You will need to check that the settings on your instrument are correct to save data. By default, the Raspberry Shake only saves a few days to make sure the storage does not fill up. It deletes data from anytime X days before the present, not by how many total days are saved. That is to say, if you have it set to save for 7 days, and you collect 1 day of data on January 1 and turn it off until January 9 without downloading your data, even though you have only 1 day of data on your Shake, it will delete all data prior to January 2 as soon as you turn on your Shake on January 9. It will also be beneficial to turn on offline mode for when you are collecting data in the field. 
+ 
+# Accessing data on the Raspberry Shake
