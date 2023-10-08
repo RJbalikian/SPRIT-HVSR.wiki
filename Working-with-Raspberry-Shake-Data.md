@@ -12,6 +12,38 @@ The Raspberry Shake is essentially a Raspberry Pi computer with additional softw
 
 The data on the Raspberry Shake is stored in the directories at the following path: /opt/data/archive/{year}/{Network}/{Station}/. In this directory are three folders: EHZ.D, EHN.D, EHE.D. These correspond to data acquired by the Z, N, and E components/seismometers in the instrument, respectively. In those folders are files: one file per day. 
 
-To transfer files via SSH from one computer (i.e., the Raspberry Shake) to another (i.e., your computer), one of the simplest commands is scp (which stands for secure copy protocol). There are several arguments/options you can use with scp. The most important for us is the recursive opeino
- 
-scp -r myshake@rs.local:/opt/data/archive/2023/AM/RAC84/ "C:\Users\riley\OneDrive - University of Illinois - Urbana\Data_OneDrive\Seismic\HVSR\RaspPiDataTest"
+To transfer files via SSH from one computer (i.e., the Raspberry Shake) to another (i.e., your computer), one of the simplest commands is scp (which stands for secure copy protocol). There are several arguments/options you can use with scp. The most important for us is the recursive option, or -r in this case. The way the scp command is structured is:
+
+`scp <options> <source_directory_or_file> <destination_directory_or_file>`
+
+For us, we need to slightly change the source directory since it's not a filepath on our computer: we need to add something at the start to indicate that it's on the computer we are connected to. For that, we add myshake@rs.local (this is the default for all Raspberry Shakes). So our source directory will look like this, for the year 2023 and a Raspberry Shake with the station id "RS299":
+
+Source directory:
+`myshake@rs.local:/opt/data/archive/2023/AM/RS299/`
+
+You will set the destination path on your computer. In this example with the -r option, you will want this to be a folder or directory, not a file. Let's use the example (from windows) of "C:/Users/yourusername/seismicdata". With these paths, our scp command will look like the following:
+
+```bash
+scp -r myshake@rs.local:/opt/data/archive/2023/AM/RS299/ "C:/Users/yourusername/seismicdata"
+```
+
+You will then get a prompt to enter the password for your Raspberry Shake. By default, this is "shakeme".
+
+This will copy all the contents of the folder and subfolders of your source directory to the destination you have specified, which will copy the data folders and files in the same file structure as what was on the Raspberry Shake. Again, this means the data for any given time will be split into three folders: EHZ.D, EHN.D, EHE.D (these folders will be copied into your destination folder, along with the files inside them).
+
+# Working with data copied from a Raspberry Shake
+The file names of the data from a Raspberry Shake follow a specific pattern (words inside brackets would be replaced with the actual values):
+
+{NETWORK}.{STATION}.{LOCATION}.{CHANNEL}.{YEAR}.{DAY-OF-YEAR}
+
+There is no extension on these files, but they are in the miniSEED (or mseed) format.
+* NETWORK: Always "AM" for raspberry shakes (for Amateur network)
+* STATION: Each Raspberry Shake has its own station (the example above we used was RS299)
+* LOCATION: This is "00" for all Raspberry Shakes by default
+* CHANNEL: Raspberry Shake channels begin with EH* with the * being replaced by Z, E, or N depending on which direction the channel is facing. See [here](https://ds.iris.edu/ds/nodes/dmc/data/formats/seed-channel-naming/) for more details on channel naming.
+* YEAR: The year the data was acquired
+* DAY-OF-YEAR: The day of year the data was acquired (0-366). For example, February 1 would be the day of year 32 (all are three characters long, so "032" would be what is actually in the filename). 
+
+The sprit package is designed to read data from the file structure created by Raspberry Shakes and combine them into one data stream (the Stream class is the basic data structure for the obspy seismic python package). To do this, you will need to specify several parameters to the `sprit.input_params()` as well as the `sprit.fetch_data()` function (or simply to the `sprit.run()` function). These parameters are needed to make sure the right data from the right file is being read for your analysis:
+
+
