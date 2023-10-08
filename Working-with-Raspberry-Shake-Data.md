@@ -44,7 +44,7 @@ There is no extension on these files, but they are in the miniSEED (or mseed) fo
 * YEAR: The year the data was acquired
 * DAY-OF-YEAR: The day of year the data was acquired (0-366). For example, February 1 would be the day of year 32 (all are three characters long, so "032" would be what is actually in the filename). 
 
-The sprit package is designed to read data from the file structure created by Raspberry Shakes and combine them into one data stream (the Stream class is the basic data structure for the obspy seismic python package). To do this, you will need to specify several parameters to the `sprit.input_params()` as well as the `sprit.fetch_data()` function (or simply to the `sprit.run()` function). These parameters are needed to make sure the right data from the right file is being read for your analysis:
+The sprit package is designed to read data from the file structure created by Raspberry Shakes and combine them into one data stream (the Stream class is the basic data structure for the obspy seismic python package). To do this, you will need to specify several parameters to the `sprit.input_params()` (API docs [here](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.input_params)) as well as the `sprit.fetch_data()` (API docs [here](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.fetch_data)) function (or simply to the `sprit.run()` function). These parameters are needed to make sure the right data from the right file is being read for your analysis:
 
 | Function       | Parameter | Description |
 |----------------|-----------|-------------|
