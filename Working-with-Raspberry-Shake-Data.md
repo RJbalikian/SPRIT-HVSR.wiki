@@ -8,3 +8,10 @@ Since you will likely be doing field deployment of the Raspberry Shake, one of t
 You will need to check that the settings on your instrument are correct to save data. By default, the Raspberry Shake only saves a few days to make sure the storage does not fill up. It deletes data from anytime X days before the present, not by how many total days are saved. That is to say, if you have it set to save for 7 days, and you collect 1 day of data on January 1 and turn it off until January 9 without downloading your data, even though you have only 1 day of data on your Shake, it will delete all data prior to January 2 as soon as you turn on your Shake on January 9. It will also be beneficial to turn on offline mode for when you are collecting data in the field. 
  
 # Accessing data on the Raspberry Shake
+The Raspberry Shake is essentially a Raspberry Pi computer with additional software and hardware accessories. So, the primary way we connect to the Raspberry Pi/Shake is through SSH, as you might connect between computers. This implies that the computers are on the same network. Either you can connect the Raspberry Shake into a router, etc. and actually connect them to the same network, or you can directly connect the instruments to your computer. In any case, an ethernet cable is usually the way to do this, though there are other ways to do this wirelessly.
+
+The data on the Raspberry Shake is stored in the directories at the following path: /opt/data/archive/{year}/{Network}/{Station}/. In this directory are three folders: EHZ.D, EHN.D, EHE.D. These correspond to data acquired by the Z, N, and E components/seismometers in the instrument, respectively. In those folders are files: one file per day. 
+
+To transfer files via SSH from one computer (i.e., the Raspberry Shake) to another (i.e., your computer), one of the simplest commands is scp (which stands for secure copy protocol). There are several arguments/options you can use with scp. The most important for us is the recursive opeino
+ 
+scp -r myshake@rs.local:/opt/data/archive/2023/AM/RAC84/ "C:\Users\riley\OneDrive - University of Illinois - Urbana\Data_OneDrive\Seismic\HVSR\RaspPiDataTest"
