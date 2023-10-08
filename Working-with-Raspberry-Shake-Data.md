@@ -46,4 +46,20 @@ There is no extension on these files, but they are in the miniSEED (or mseed) fo
 
 The sprit package is designed to read data from the file structure created by Raspberry Shakes and combine them into one data stream (the Stream class is the basic data structure for the obspy seismic python package). To do this, you will need to specify several parameters to the `sprit.input_params()` as well as the `sprit.fetch_data()` function (or simply to the `sprit.run()` function). These parameters are needed to make sure the right data from the right file is being read for your analysis:
 
-
+| Function       | Parameter | Description |
+|----------------|-----------|-------------|
+|input_params()  | _datapath_| The path to the directory on your computer within which the EHZ.D, EHE.D, and EHN.D folders are contained. |
+|                | _site_    | OPTIONAL:Name for the site being processed. This is recommended (used for filenames, etc.), but is for convenience only |
+|                | _network_ | The network designation of the instrument ("AM" for all Raspberry Shakes) | 
+|                | _station_ | The station designation of the instrument ("RS299" in our example above)  |
+|                | _loc_     | The location designation, ("00" by default)
+|                | _channels_| The three channel names corresponding to the Z, E, N fields. For Shakes, this is always the same ['EHZ', 'EHN', 'EHE'] |
+|                | _acq_date_| The date your data was acquired. This can be a datetime object or a string, preferred in this format: "2023-10-24" | 
+|                |_starttime_| The time the site acquisition started. Can be datetime.time object or string, preferred format: "HH:MM:SS.microsec" |
+|                |_endtime_  | The time the site acquisition ended. Same format as starttime |
+|                | _tzone_   | The timezone of the above times. By default, "UTC". Will convert to UTC in any case. See [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.) for options. Also listed out in Input tab in GUI |
+|                |_instrument_| The kind of instrument that was used. Default is "Raspberry Shake", which is what is needed to read raw RS data in |
+|                | _metapath_| The filepath to the metadata for your data. For raspberry Shakes, this can left as the default, but the SeisCOMP XML format found [here](https://manual.raspberryshake.org/metadata.html#raspberry-shake-rs3d) is what is used as the default (the XML file will updated to work with the instrument you have specified) |
+|                | _others_  | There are other parameters for input_params(), but they are not part of those needed to read Shake data correctly |
+|fetch_data()    | _source_  | By default, this is set to 'file', but will need to be set to 'raw' to read from the Shake file structure |
+|                | _trim_dir_| OPTIONAL: A filepath to a directory in which to save a file containing all three component traces combined together and trimmed to the starttime and endtime specified in the input_params() call. This can save work in the future, as it is much easier to read in a single file with all three channels already contained in it then read the data from the Raspberry Shake file structure. |
