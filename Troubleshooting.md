@@ -1,5 +1,11 @@
 Below are some common issues that you may run into when installing and/or using the sprit python package.
 
+# Macintosh/Apple/iOS Support
+The sprit package has not been tested on Macintosh/iOS systems. 
+
+# Issues with GUI on Linux and/or with conda environments
+Currently, there are known issues with running the GUI on some linux devices and/or in some conda environments. Ubuntu seems to work and python virtual environments created using python -m venv <environment_name> seem to work as well.
+
 # Issues with Conda Environments
 
 Currently, the only distribution source for the sprit package is Pypi (i.e., `pip install sprit`). This can be done within a virtual environment created by anaconda. However, you may run into issues with compatibility. Running the following lines of code in your terminal may help alleviate these issues:
