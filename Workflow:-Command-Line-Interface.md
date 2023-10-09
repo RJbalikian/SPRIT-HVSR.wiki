@@ -47,7 +47,7 @@ You may also call --report_format multiple times, as below (this will produce th
 sprit "sample" -v --export_path "/path/to/output/directory/" --report_format "plot" --report_format "csv"
 ```
  
-This next one functions similarly, except it will first try to use the same directory as your _datapath_ parameter. Since it is a sample file, it will then try to use your current working directory (usually, the directory from which you called the `sprit` command. If all else fails, it will default to the user's home directory:
+This next one functions similarly, except it will first try to use the same directory as your _datapath_ parameter. Since it is a sample file and it will attempt to write files into the package's sample data directory, it will then try to use your current working directory (usually, the directory from which you called the `sprit` command. If all else fails, it will default to the user's home directory:
 
 ```shell
 sprit "sample" -v --export_path True --report_format "plot","csv"
