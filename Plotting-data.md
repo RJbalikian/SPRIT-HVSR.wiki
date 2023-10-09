@@ -34,7 +34,7 @@ The parsing of this plot_type specification string is done in the following way:
     * tp: shows the peaks of each individual time window H/V curve as a semitransparent bar (when there are many peaks at the same frequency, the bars appear darker)
     * all: show all the peaks calculated on the HVSR curve, including those not calculated to be the "best" curve
     * -s: do not display standard deviation windows around the main H/V curve (these are displayed by default)
-  *Comp [can also use 'component', 'components', or 'c'] - case insensitive
+  * Comp [can also use 'component', 'components', or 'c'] - case insensitive
     * + (no space after comp: e.g, comp+): if + is included, will put components on separate chart or subplot. Otherwise, puts it on the same chart/subplot as the HVSR plot (with a separate y-axis)
     * ann: same as HVSR
     * p: same as HVSR
