@@ -9,3 +9,13 @@ Batch mode is used to process multiple HVSR sites at once. Because it is working
 Batch mode is used by using the `source='batch'` parameter either in the `sprit.run()` or `sprit.fetch_data()` function. If using sprit.run(), the datapath parameter should be set either to a filepath that can be read using pandas.read_csv() or directly to a pandas data frame.
 
 # Batch file format
+**NOTE**: The sample data represents real, HVSR data, but the locations have been changed
+
+| datapath | site | source | acq_date | starttime | endtime | tzone | xcoord | ycoord | elevation | input_crs |
+|----------|------|--------|----------|-----------|---------|-------|--------|--------|-----------|-----------|
+| /home/fpath/... | SampleHVSRSite1 | file | 2/15/2023 | 17:04 | 17:34 | UTC        | -87.529  | 41.691 | 582   | EPSG:4326 |
+| /home/fpath/... | SampleHVSRSite2 | file | 2/15/2023 | 15:32 | 16:00 | US/Central | -87.5376 | 41.6690| 584.9 | EPSG:4326 |
+| /home/fpath/... | SampleHVSRSite3 | file | 7/18/2023 | 14:32 | 14:55 | UTC        | 456358   | 4610561| 587   | EPSG:32616|
+| /home/fpath/... | SampleHVSRSite4 | file | 7/18/2023 | 16:09 | 16:29 | UTC        | 456900   | 4611055| 588   | EPSG:32616| 
+| /home/fpath/... | SampleHVSRSite5 | file | 7/18/2023 | 16:39 | 17:00 | US/Eastern | 457908   | 4611959| 587   | EPSG:32616|
+| /home/fpath/... | SampleHVSRSite6 | file | 7/11/2023 | 15:10 | 15:28 | UTC        | 452658   | 4610214| 754   | EPSG:32616|
