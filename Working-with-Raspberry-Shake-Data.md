@@ -16,6 +16,8 @@ To transfer files via SSH from one computer (i.e., the Raspberry Shake) to anoth
 
 `scp <options> <source_directory_or_file> <destination_directory_or_file>`
 
+This will work on linux terminals and in Powershell on Windows. Other terminals/shells have not been tested.
+
 For us, we need to slightly change the source directory since it's not a filepath on our computer: we need to add something at the start to indicate that it's on the computer we are connected to. For that, we add myshake@rs.local (this is the default for all Raspberry Shakes). So our source directory will look like this, for the year 2023 and a Raspberry Shake with the station id "RS299":
 
 Source directory:
