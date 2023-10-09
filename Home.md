@@ -31,10 +31,12 @@ SpRĪT is still a work-in-progress. If sprit is already installed and/or you wou
 ## Usage
 SpRĪT can be used directly using a python API, using a graphical user interface (GUI), or using a command-line interface (CLI).
 
+If you are just learning how to use SpRĪT, the Python API and the API documentation are the recommended places to begin.
+ 
 See the appropriate section for workflows for each interface option(s):
 * [Python API](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Workflow:-Python-API)
-* [GUI](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Workflow:-Graphical-User-Interface)
-* [CLI](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Workflow:-Command-Line-Interface)
+* [Graphical User Interface (GUI)](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Workflow:-Graphical-User-Interface)
+* [Command Line Interface (CLI)](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Workflow:-Command-Line-Interface)
 
 Also see more information at the API Documentation page [here](https://rjbalikian.github.io/SPRIT-HVSR/main.html).
 
