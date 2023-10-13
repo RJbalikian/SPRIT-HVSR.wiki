@@ -29,10 +29,10 @@ _Additionally for the Raspberry Shake:_
 After you have assessed and chosen the site, take the following steps:
 ## In short (details for each step are below):
 * Select Site
-* Clear Site
+* Clear Site (i.e, take a shovel and remove grass, etc. to make a small patch of bare ground on which to put the instrument)
 * Connect cables to the Raspberry Shake:
-* Set the Raspberry Shake into the ground
-* Put on the bucket and run the cables out so the bucket is not resting on them
+    * Set the Raspberry Shake into the ground
+    * Put on the bucket and run the cables out so the bucket is not resting on them
 * Record site location using GPS coordinates
 * NOTE THE START TIME! (24 hour time is best: 15:00, not 3:00 PM)
 * Plug in/connect the battery to power on the Shake
