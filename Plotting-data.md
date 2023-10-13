@@ -13,7 +13,7 @@ These plotting options are explained in detail below, but in summary, they inclu
 # plot_input_stream Option
 The plot_input_stream parameter is part of the sprit.fetch_data() function. If set to True, an input plot is shown, showing the raw streams of each component, and a spectrogram of the Z component (by default). An example of that plot is shown below:
 
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/7cce16b3-fb80-45d9-819a-d9d9e2591111)
+![PlotOutput_plot_input_stream](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8e8a4c73-36e7-4044-85e1-fc472b6f7727)
 
 # plot_hvsr() Function
 The [sprit.plot_hvsr()](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.plot_hvsr) function is the main plotting function in the sprit package. Many of the other plotting functions in the sprit package call this function as part of their implementation. There are many parameters that can be 
