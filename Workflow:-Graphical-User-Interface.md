@@ -1,6 +1,6 @@
 # *Experimental Notice*
 
-The graphical user interface (GUI) has been tested on several Windows and Linux systems, but has had issues on some Linux systems. It has not been tested on iOS systems. 
+The graphical user interface (GUI) has been tested on several Windows and Linux systems, but has had issues on some Linux systems. It has not been tested on iOS systems. Check the [Troubleshooting page](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Troubleshooting) if you run into issues to see if it is addressed there.
 
 There is a plan to make the graphical user interface accessible as an executable file without a python installation, but that has not yet been implemented.
 
