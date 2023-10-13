@@ -68,18 +68,14 @@ All three of these plotting methods could be amended by passing plot_type with a
 
 # Examples:
 `plot_type = 'HVSR ann p C+ ann p SPEC'` (this is the default option)
-
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/0b60e6fb-fd7f-49a8-9627-54fd8773d2b0)
+![PlotOutput_plot_type_HVSR ann p C+ ann p SPEC](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/07aad8ab-e51c-4ebc-8c43-31311c5534f8)
 
 `plot_type = 'hvsr p t ann c+ p ann'`
-
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/331df302-8b8f-47fb-9bb0-fe00a94d176a)
+![PlotOutput_plot_type_hvsr p t ann c+ p ann](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/2fe4947c-3548-47ad-a5d4-059b77ad5705)
 
 `plot_type = 'HVSR ann p C SPEC'`
-
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/7cce0316-b7fd-43f4-9a1c-5f9ba6efe2d0)
+![PlotOutput_plot_type_HVSR ann p C SPEC](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/5bdefd7f-14f2-4179-96a3-fb4552e4f9fb)
 
 `plot_type = 'HVSR tp ann t all p C+ ann p SPEC'`
-
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/40ebcccc-ba47-4e3a-8a28-7cb44de55c41)
+![PlotOutput_plot_type_HVSR tp ann t all p C+ ann p SPEC](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/2d53d459-5bf9-4d07-b287-ca9b5f7e89c5)
 
