@@ -45,7 +45,7 @@ Also see more information at the API Documentation page [here](https://rjbalikia
 
 # Troubleshooting
 
-This package is still a work in progress. Any feedback is appreciated, but may not be able to be implemented. Please use the Issues tab to report any issues.
+This package is still a work in progress. Any feedback is appreciated, but may not be able to be implemented. Please consult the [Troubleshooting](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Troubleshooting) wiki page, then use the Issues tab to report any issues.
 
 # Citation
 If you use the sprit package in your research, please use the following citation:
