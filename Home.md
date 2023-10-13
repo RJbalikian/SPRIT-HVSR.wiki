@@ -5,6 +5,7 @@
 - [Usage](#usage)
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
+- [Citation](#citation)
 
 # Introduction
 SpRĪT (HVSR): Spectral Ratio Investigation Toolset (Horizontal Vertical Spectral Ratio)
@@ -42,7 +43,7 @@ See the appropriate section for workflows for each interface option(s):
 
 Also see more information at the API Documentation page [here](https://rjbalikian.github.io/SPRIT-HVSR/main.html).
 
-## Troubleshooting
+# Troubleshooting
 
 This package is still a work in progress. Any feedback is appreciated, but may not be able to be implemented. Please use the Issues tab to report any issues.
 
@@ -50,7 +51,6 @@ This package is still a work in progress. Any feedback is appreciated, but may n
 If you use the sprit package in your research, please use the following citation:
 
 `Riley Balikian, Hongyu Xaio, Alexandra Sanchez. SPRIT HVSR: An open-source software package for processing, analyzing, and visualizing ambient seismic vibrations. Proceedings of the Geological Society of America, 2023. Pittsburgh, PA.`
-
 
 # License
 
