@@ -38,11 +38,12 @@ At the bottom of most of the tabs are buttons for processing data. On the Input 
 
 ## Input tab
 The Input tab contains the parameters for inputting into the rest of the processing algorithm. Specifically, it enables selection of parameters for `sprit.input_params()` and `sprit.fetch_data()`
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8d2cb120-9612-4603-8a6f-b6ceaa44cd72)
+![GUI_InputTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/87793b10-daaf-4b80-9c68-ef5acc91f63a)
 
 ## Preview tab
 The Preview tab is intended to allow a visual inspection of the data before proceeding with processing steps. This is where you will land if you select the "Read Data" button on the Input tab.
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/ce7d2f94-c372-46b3-bb43-24c0d7dbbbdc)
+![GUI_PreviewTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/99b17dda-ef39-4255-a4e6-0ff4c3c30fb8)
+
 
 ## Noise tab
 The Noise tab allows you to carry out noise removal via `sprit.remove_noise()` before moving to the next stages of analysis. The main chart in this tab has a spectrogram of the "Z" component of the data, as well as a raw stream of all three components below it.
@@ -50,29 +51,29 @@ The Noise tab allows you to carry out noise removal via `sprit.remove_noise()` b
 You may select parameters and then push the "Update Noise Windows." Additionally, you can manually select windows to remove by clicking on the chart area (You can click on any of the four charts). Left-click to begin a window (a line will draw where you clicked). Left click to end that window and your window will appear. All data within that window will be removed from later analysis. To delete a window, right click anywhere in the window you have created.
 
 If there are gaps in the input data, they will show up as red bars on all four plots.
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/45e8c43c-890f-43f7-b36f-76be9ac52769)
+![GUI_NoiseTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/44eb4431-5e20-43f1-b586-2d900245605c)
 
 ## Settings tab
 The settings tab contains multiple sub-tabs for selecting settings and parameters for various aspects of the sprit package. 
 
 ### PPSD Settings subtab
 The PPSD Settings subtab contains parameters and settings to be adjusted for the `sprit.generate_ppsds()` function. Since this function calls the `obspy.signal.spectral_estimation.PPSD()` class, it also includes the parameters to read into that class instance.
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/fb69badb-c915-49da-b4f2-c2274004431b)
+![GUI_Settings_PPSD](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8f14f9cd-7241-4f52-8293-9de7f2e51139)
 
 ### HVSR Settings subtab
 The HVSR Settings subtab contains parameters and settings to be adjusted for the `sprit.process_hvsr()` and `sprit.check_peaks()` functions. The default values are filled in for you. The actual python calls are displayed on the bottom half of the tab.
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/c314c225-15ea-44bd-aa77-8946464b1cf3)
+![GUI_Settings_HVSR](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/79d285bf-2781-4740-babc-42ab8d014e52)
 
 ### Plot Settings subtab
 The Plot Settings subtab contains settings for updating the plot in the Results tab. This is the equivalent of changing parameters for the `sprit.plot_hvsr()` function. The actual python call for the `sprit.plot_hvsr()` function is displayed on the bottom part of the tab.
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8f02f3ed-860a-45ec-9f49-654ef45dcb06)
+![GUI_Settings_plot](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/ee705c53-b1a3-4023-947e-2cf6fd941dd0)
+
 
 ## Log tab
-The Log tab contains the information for all actions performed during the current session, which is since you've opened the gooey window. This is roughly equivalent to including verbose=True as an argument to many of the function calls. It also contains the print output of the report for data that is processed (i.e., `sprit.get_report(*args, report_format='print', **kwargs)`
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/b8183acd-15d3-43e4-8b0d-67da692efb13)
+The Log tab 
+contains the information for all actions performed during the current session, which is since you've opened the gooey window. This is roughly equivalent to including verbose=True as an argument to many of the function calls. It also contains the print output of the report for data that is processed (i.e., `sprit.get_report(*args, report_format='print', **kwargs)`
+![GUI_LogTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/5563f081-585f-43e4-8eea-5825d1d765a5)
 
 ## Results tab
 The Results tab contains a modified version of the print report and the plot report. A CSV report can also be exported from here (future feature).
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/ff08f56b-ca2d-4e70-93eb-29d5deab0a1d)
-
-
+![GUI_ResultsTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/378e372c-1587-4df1-ba53-ec83c2ffc588)
