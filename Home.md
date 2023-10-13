@@ -6,7 +6,7 @@
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
 
-## Introduction
+# Introduction
 SpRĪT (HVSR): Spectral Ratio Investigation Toolset (Horizontal Vertical Spectral Ratio)
 
 The Horizontal to Vertical Spectral Ratio (HVSR) technique is a method used to analyze ambient seismic noise to calculate the dominant frequency at a site.
@@ -19,7 +19,7 @@ That version is intended to read data from the IRIS Data Management Center (DMC)
 
 For guidelines on acquisition, processing, and interpration of H/V data, see: http://sesame.geopsy.org/Papers/HV_User_Guidelines.pdf.
 
-## Installation
+# Installation
 Sprit may be installed from the [pypi repository](https://pypi.org/project/sprit/) using the pip command in a command line terminal:
 
 `pip install sprit`
@@ -30,7 +30,7 @@ It is recommended to perform this task this in a virtual environment. For inform
 
 For troubleshooting issues with installation or usage of the sprit package, see the [Troubleshooting](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Troubleshooting) page of the wiki.
 
-## Usage
+# Usage
 SpRĪT can be used directly using a python API, using a graphical user interface (GUI), or using a command-line interface (CLI).
 
 If you are just learning how to use SpRĪT, the Python API and the API documentation are the recommended places to begin.
@@ -46,6 +46,32 @@ Also see more information at the API Documentation page [here](https://rjbalikia
 
 This package is still a work in progress. Any feedback is appreciated, but may not be able to be implemented. Please use the Issues tab to report any issues.
 
-## License
+# Citation
+If you use the sprit package in your research, please use the following citation:
+
+`Riley Balikian, Hongyu Xaio, Alexandra Sanchez. SPRIT HVSR: An open-source software package for processing, analyzing, and visualizing ambient seismic vibrations. Proceedings of the Geological Society of America, 2023. Pittsburgh, PA.`
+
+
+# License
 
 MIT license
+
+Copyright (c) 2023 RJbalikian
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
