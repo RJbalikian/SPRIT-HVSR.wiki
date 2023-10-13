@@ -4,7 +4,10 @@ Below are some common issues that you may run into when installing and/or using 
 The sprit package has not been tested on Macintosh/iOS systems. 
 
 # Issues with GUI on Linux and/or with conda environments
-Currently, there are known issues with running the GUI on some linux devices and/or in some conda environments. Ubuntu seems to work and python virtual environments created using python -m venv <environment_name> seem to work as well.
+## Currently, there are known issues with running the GUI on some linux devices and/or in some conda environments. Ubuntu seems to work and python virtual environments created using python -m venv <environment_name> seem to work as well. 
+
+## Conflicting dependencies/pyqt versions
+Sometimes, multiple versions of pyqt are installed and interfere with each other. You can see what packages are installed in your environment using the caommand `pip freeze`. You may be able to repair the sprit package by uninstalling all the packages that start with pyqt (`pip uninstall <package_name>`), uninstalling sprit (`pip uninstall sprit`), then reinstalling sprit (`pip install sprit --upgrade`). 
 
 # Issues with Conda Environments
 
