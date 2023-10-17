@@ -25,7 +25,7 @@ Sprit may be installed from the [pypi repository](https://pypi.org/project/sprit
 
 `pip install sprit`
 
-The sprit package is in active development.  If sprit is already installed and/or you would like to ensure you have the most up-to-date release, add the `--upgrade` argument (`pip install --upgrade`) to ensure you have the latest version.
+The sprit package is in active development.  If sprit is already installed and/or you would like to ensure you have the most up-to-date release, add the `--upgrade` argument (`pip install sprit --upgrade`) to ensure you have the latest version.
 
 It is recommended to perform this task this in a virtual environment. For information on creating virtual environments in python, see [this page](https://docs.python.org/3/library/venv.html). For the creation of anaconda environments, see [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html). Note that it is not officially recommended to use pip repositories in anaconda environments, but it often works without any issues. Inclusion of sprit in the conda-forge repository is expected to be completed soon.
 
