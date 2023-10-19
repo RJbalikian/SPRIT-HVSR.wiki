@@ -1,3 +1,4 @@
+# Introduction 
 Google Colab is a service from Google that allows you to run write and execute Python in your browser. It creates a temporary linux kernel (i.e., a virtual computer of sorts) on a Google server that has many python packages preinstalled. You are able to access this computer via a jupyter notebook, in which you can run python code. These notebooks and python code can be shared, but the actual data and files are deleted/recycled after each use, so any data you wish to retain must be exported first. \
 
 Google Colab can be accessed here: [https://colab.research.google.com/](https://colab.research.google.com/)
@@ -6,6 +7,7 @@ Google Colab can be accessed here: [https://colab.research.google.com/](https://
 
 ![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/2c152788-f6ac-4f9e-aec7-e0962f74b12c)
 
+# Is Google Colab right for you?
 Some of the benefits of using Google colab are:
 
 * Little configuration required
@@ -22,4 +24,5 @@ Potential negatives:
 * Python versions may change without warning (older versions are difficult to access)
 * Must be run somewhere with internet access
 
+# Examples
 An example Google Colab notebook can be viewed [here](https://colab.research.google.com/drive/1iEyJclHPmeuOWTkYYteukYr4sfk1LmFH?usp=sharing)
