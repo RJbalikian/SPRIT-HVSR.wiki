@@ -1,7 +1,7 @@
 # Introduction
 Often HVSR campaigns involve several sites or individual measurements. If data quality is high, many or most of these can be processed with minimal input. For this reason, batch processing is a key feature of the sprit package.
 
-When data is read in using a Batch source, an HVSRBatch data object is produced. An HVSRBatch data object is a collection of HVSRData objects (one for each site), which is the standard data object produced when running single files in sprit. See the API documentation for the data object [classes](https://rjbalikian.github.io/SPRIT-HVSR/main.html#header-classes) in sprit for more details. 
+When data is read in using a batch source (`source='batch'` in the `sprit.fetch_data()` or `sprit.run()`), an [HVSRBatch data object](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.HVSRBatch) is produced. An HVSRBatch data object is a collection of [HVSRData objects](https://rjbalikian.github.io/SPRIT-HVSR/main.html#sprit.HVSRData) (one for each site), which is the standard data object produced when running single files in sprit. See the API documentation for the data object [classes](https://rjbalikian.github.io/SPRIT-HVSR/main.html#header-classes) in sprit for more details.
 
 The easiest and best way to implement batch processing is to create a csv (or similar file) that can be read by [pandas.read_csv()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html). Each row in this file is a different site/measurement location, and each column represents a keyword argument passed to `sprit.run()` (the column name should match the actual keyword, with the value in the cell for each row representing the value passed to that keyword for each site).
 
