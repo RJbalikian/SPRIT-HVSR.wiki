@@ -3,6 +3,7 @@ Google Colab is a service from Google that allows you to run write and execute P
 Google Colab can be accessed here: [https://colab.research.google.com/](https://colab.research.google.com/)
 
 (after accessing for the first time with your Google account, you should be able to create a Google colab notebook from Google Drive itself, see image)
+
 ![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/2c152788-f6ac-4f9e-aec7-e0962f74b12c)
 
 Some of the benefits of using Google colab are:
