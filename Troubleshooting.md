@@ -1,3 +1,7 @@
+# HAVING ISSUES? LET US KNOW!!
+If you are having any issues running sprit with your data/instruments, please let us know. The current maintainer of this project can be reached by email [here](mailto:balikian@illinois.edu), or you can go to the [Issues page](https://github.com/RJbalikian/SPRIT-HVSR/issues) (also accessible as a tab at the top of this page).
+
+# Common Troubleshooting Issues 
 Below are some common issues that you may run into when installing and/or using the sprit python package.
 
 # Macintosh/Apple/iOS Support
@@ -12,7 +16,7 @@ Sometimes, multiple versions of pyqt are installed and interfere with each other
 
 # Issues with Conda Environments
 
-Currently, the only distribution source for the sprit package is Pypi (i.e., `pip install sprit`). This can be done within a virtual environment created by anaconda. However, you may run into issues with compatibility. Running the following lines of code in your terminal may help alleviate these issues:
+Currently, the only distribution source for the sprit package is Pypi (i.e., `pip install sprit`). This can be done within a virtual environment created by anaconda using the standard command: `pip install sprit`. This should work fine, but--in the case that you run into issues with compatibility--running the following lines of code in your terminal may help alleviate these issues:
 
 * First, activate your conda environment:
 `conda activate <your_conda_env_name>`
