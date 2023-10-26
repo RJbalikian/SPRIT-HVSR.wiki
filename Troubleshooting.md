@@ -7,6 +7,19 @@ Below are some common issues that you may run into when installing and/or using 
 # Macintosh/Apple/iOS Support
 The sprit package has not been tested on Macintosh/iOS systems. 
 
+# Jupyter notebook issues
+## Cannot do manual window selection
+In order to do manual window selection when running sprit python API in jupyter notebooks, an interactive matplotlib backend must be enabled. To do this, the following line of code should be included before running your code:
+
+`%matplotlib qt`
+
+Note that interactive plots are not currently supported in Google Colab jupyter notebooks (though that is in the works).
+
+## Cell keeps running after closing plot
+When running sprit python API in jupyter notebooks, sometimes a cell will continue to run after you have closed a plot (either the preview plot, noise plot, or results plot). Often, this is because the matplotlib backend is not set correctly. Sprit has a qt dependency which enables all the interactive charts to run using the QT matplotlib backend. To enable that in your notebook, you should include the following line before your code:
+
+`%matplotlib qt`
+
 # GUI Issues
 ## Issues with GUI on Linux and/or with conda environments
 Currently, there are known issues with running the GUI on some linux devices and/or in some conda environments. Ubuntu seems to work and python virtual environments created using python -m venv <environment_name> seem to work as well. 
