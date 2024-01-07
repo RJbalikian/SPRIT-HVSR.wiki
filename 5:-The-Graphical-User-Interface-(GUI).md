@@ -44,13 +44,16 @@ At the bottom of most of the tabs are buttons for processing data. On the Input 
 The Input tab contains the parameters for inputting into the rest of the processing algorithm. Specifically, it enables selection of parameters for `sprit.input_params()` and `sprit.fetch_data()`
 ![GUI_InputTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/87793b10-daaf-4b80-9c68-ef5acc91f63a)
 
-The notebook version is below. The accordions are the boxes with the arrows point to the left. Clicking any of those will reveal more available options. Notably, the Instrument Metadata accordion/section contains an option to read in the Instrument Settings file (.inst) created using `sprit.export_settings()` and the IO/Parameters accordion/section contains an option to read in a Processing Settings file (.proc), also created with `sprit.export_settings()`:
+The notebook version is below. The accordions are the boxes with the arrows point to the left. Clicking any of those will reveal more available options. Notably, the Instrument Metadata accordion/section contains an option to read in the Instrument Settings file (.inst) created using `sprit.export_settings()` and the IO/Parameters accordion/section contains an option to read in a Processing Settings file (.proc), also created with `sprit.export_settings()`. The Read button simply reads in the data without processing it (`sprit.input_params()` and `sprit.fetch_data()`). The Run button runs the full processing algorithm for HVSR.
 ![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8bf43a18-fe00-400c-b30e-81417c35ace3)
 
 
 ## Preview tab
 The Preview tab is intended to allow a visual inspection of the data before proceeding with processing steps. This is where you will land if you select the "Read Data" button on the Input tab.
 ![GUI_PreviewTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/99b17dda-ef39-4255-a4e6-0ff4c3c30fb8)
+
+The notebook version of the Preview tab is divided into two subtabs: Data Preview and Noise Removal. The Data Preview tab simply shows a chart of the raw data. The Noise Removal tab has options for removing noisy data. The Update Noise Windows applies the settings from the Noise Removal subtab. The Run button runs the full processing algorithm for HVSR.
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/f65d7e0a-d977-4446-b6ef-ffa7cc41b328)
 
 
 ## Noise tab
@@ -60,6 +63,8 @@ You may select parameters and then push the "Update Noise Windows." Additionally
 
 If there are gaps in the input data, they will show up as red bars on all four plots.
 ![GUI_NoiseTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/44eb4431-5e20-43f1-b586-2d900245605c)
+
+The Noise tab is a subtab of the Preview tab in the notebook version.
 
 ## Settings tab
 The settings tab contains multiple sub-tabs for selecting settings and parameters for various aspects of the sprit package. 
