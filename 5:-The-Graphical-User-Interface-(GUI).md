@@ -1,6 +1,10 @@
 # *Experimental Notice*
 
-The graphical user interface (GUI) has been tested on several Windows and Linux systems, but has had issues on some Linux systems. It has not been tested on iOS systems. Check the [Troubleshooting page](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Troubleshooting) if you run into issues to see if it is addressed there.
+There are currently two versions of the graphical user interface (GUI). The main GUI is a windowed application that runs in its own window. It contains plots and charts and needs no coding to run.
+
+The second GUI is intended to be run in a Jupyter notebook. It opens a set of ipywidgets that will allow you to run the underlying HVSR code, with no coding (except the code needed to start the GUI: `sprit.gui(kind="notebook")` or `sprit.gui("nb")`).
+
+The main graphical user interface (GUI) has been tested on several Windows and Linux systems, but has had issues on some Linux systems. It has not been tested on iOS systems. Check the [Troubleshooting page](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Troubleshooting) if you run into issues to see if it is addressed there. The notebook version of the GUI has been tested and works in a Visual Studio Code notebook environment and in Google Colab. The Google Colab environment only allows limited use of this version (no graphing capacity) and only in playground mode.
 
 There is a plan to make the graphical user interface accessible as an executable file without a python installation, but that has not yet been implemented.
 
@@ -20,7 +24,7 @@ sprit gui
 ```
 
 # Sample Data
-To access the sample data in the GUI, simply type "sample" or "sample1" "sample2"..."sample6" in the Data filepath box in the Input tab. This will read sample data (there are 6 sample files. "sample" defaults to "sample1". Select "Batch" for the Source type radio button at the 5op of the Input tab to do analysis on all 6 files at once in batch mode).
+To access the sample data in the GUI, simply type "sample" or "sample1" "sample2"..."sample6" in the Data filepath box in the Input tab. This is the default in the notebook version. This will read sample data (there are 6 sample files. "sample" defaults to "sample1". Select "Batch" for the Source type radio button at the 5op of the Input tab to do analysis on all 6 files at once in batch mode).
 
 # Usage
 The GUI has several tabs and menus. Each tab allows manipulation of the parameters for the different functions necessary for the HVSR analysis. The tabs include:
@@ -59,6 +63,9 @@ The settings tab contains multiple sub-tabs for selecting settings and parameter
 ### PPSD Settings subtab
 The PPSD Settings subtab contains parameters and settings to be adjusted for the `sprit.generate_ppsds()` function. Since this function calls the `obspy.signal.spectral_estimation.PPSD()` class, it also includes the parameters to read into that class instance.
 ![GUI_Settings_PPSD](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8f14f9cd-7241-4f52-8293-9de7f2e51139)
+
+## Outlier Settings subtab
+This is currently only implemented in the notebook version. This enables the removal of windows where either the PPSD curve or the H/V curve is an outlier. Outliers can be removed using the Root Square Mean Error (RMSE) against the median curve value. 
 
 ### HVSR Settings subtab
 The HVSR Settings subtab contains parameters and settings to be adjusted for the `sprit.process_hvsr()` and `sprit.check_peaks()` functions. The default values are filled in for you. The actual python calls are displayed on the bottom half of the tab.
