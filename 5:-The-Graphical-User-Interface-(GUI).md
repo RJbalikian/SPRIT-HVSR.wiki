@@ -2,7 +2,9 @@
 
 There are currently two versions of the graphical user interface (GUI). The main GUI is a windowed application that runs in its own window. It contains plots and charts and needs no coding to run.
 
-The second GUI is intended to be run in a Jupyter notebook. It opens a set of ipywidgets that will allow you to run the underlying HVSR code, with no coding (except the code needed to start the GUI: `sprit.gui(kind="notebook")` or `sprit.gui("nb")`).
+The second GUI is intended to be run in a Jupyter notebook. It opens a set of ipywidgets that will allow you to run the underlying HVSR code, with no coding (except the code needed to start the GUI: `sprit.gui(kind="notebook")` or `sprit.gui("nb")`). This uses the plotly package to create plots. These plots are interactive, and values of the plotted data can be accessed by hovering over the plot. These plots can be exported as .png files using the camera icon on each plot:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/811498e9-b032-4eaa-9ae9-a77d20e5b41b)
+
 
 The main graphical user interface (GUI) has been tested on several Windows and Linux systems, but has had issues on some Linux systems. It has not been tested on iOS systems. Check the [Troubleshooting page](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Troubleshooting) if you run into issues to see if it is addressed there. The notebook version of the GUI has been tested and works in a Visual Studio Code notebook environment and in Google Colab. The Google Colab environment only allows limited use of this version (no graphing capacity) and only in playground mode.
 
@@ -73,16 +75,28 @@ The settings tab contains multiple sub-tabs for selecting settings and parameter
 The PPSD Settings subtab contains parameters and settings to be adjusted for the `sprit.generate_ppsds()` function. Since this function calls the `obspy.signal.spectral_estimation.PPSD()` class, it also includes the parameters to read into that class instance.
 ![GUI_Settings_PPSD](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8f14f9cd-7241-4f52-8293-9de7f2e51139)
 
+The notebook version:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/e606d133-b897-4c97-8ae1-d2613de7e36e)
+
 ## Outlier Settings subtab
 This is currently only implemented in the notebook version. This enables the removal of windows where either the PPSD curve or the H/V curve is an outlier. Outliers can be removed using the Root Square Mean Error (RMSE) against the median curve value. 
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/a158368d-2895-45ad-b26a-237e6a29c494)
+
 
 ### HVSR Settings subtab
 The HVSR Settings subtab contains parameters and settings to be adjusted for the `sprit.process_hvsr()` and `sprit.check_peaks()` functions. The default values are filled in for you. The actual python calls are displayed on the bottom half of the tab.
 ![GUI_Settings_HVSR](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/79d285bf-2781-4740-babc-42ab8d014e52)
 
+The notebook version:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/d8d95bc6-f9b7-4f64-b7b7-4c237ec2e71a)
+
+
 ### Plot Settings subtab
 The Plot Settings subtab contains settings for updating the plot in the Results tab. This is the equivalent of changing parameters for the `sprit.plot_hvsr()` function. The actual python call for the `sprit.plot_hvsr()` function is displayed on the bottom part of the tab.
 ![GUI_Settings_plot](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/ee705c53-b1a3-4023-947e-2cf6fd941dd0)
+
+The notebook version:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/e8d02dc5-bd68-4fd4-b65d-0156bc5f66c8)
 
 
 ## Log tab
@@ -90,6 +104,24 @@ The Log tab
 contains the information for all actions performed during the current session, which is since you've opened the gooey window. This is roughly equivalent to including verbose=True as an argument to many of the function calls. It also contains the print output of the report for data that is processed (i.e., `sprit.get_report(*args, report_format='print', **kwargs)`
 ![GUI_LogTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/5563f081-585f-43e4-8eea-5825d1d765a5)
 
+The notebook version:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/e9b51b6c-0bf0-455b-8e84-8757fe8d5c8b)
+
+
 ## Results tab
 The Results tab contains a modified version of the print report and the plot report. A CSV report can also be exported from here (future feature).
 ![GUI_ResultsTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/378e372c-1587-4df1-ba53-ec83c2ffc588)
+
+The notebook version contains three subtabs for each time of report type: plot ("Plot"), print ("Peak Tests"), and csv ("Peak Table").
+Plot:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/a32d8986-c263-4352-8e16-dba38d73f91d)
+
+Print:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/26a90782-c371-4639-a8ee-2dfb1ae4bd3f)
+
+CSV:
+Note that the csv table can be exported to the path specified in the text field, or which can be selected using a file selection dialog, if available on your system.
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/e31a6c50-7ddb-4bf4-9750-c2e4432671ac)
+
+
+
