@@ -44,6 +44,10 @@ At the bottom of most of the tabs are buttons for processing data. On the Input 
 The Input tab contains the parameters for inputting into the rest of the processing algorithm. Specifically, it enables selection of parameters for `sprit.input_params()` and `sprit.fetch_data()`
 ![GUI_InputTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/87793b10-daaf-4b80-9c68-ef5acc91f63a)
 
+The notebook version is below. The accordions are the boxes with the arrows point to the left. Clicking any of those will reveal more available options. Notably, the Instrument Metadata accordion/section contains an option to read in the Instrument Settings file (.inst) created using `sprit.export_settings()` and the IO/Parameters accordion/section contains an option to read in a Processing Settings file (.proc), also created with `sprit.export_settings()`:
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/8bf43a18-fe00-400c-b30e-81417c35ace3)
+
+
 ## Preview tab
 The Preview tab is intended to allow a visual inspection of the data before proceeding with processing steps. This is where you will land if you select the "Read Data" button on the Input tab.
 ![GUI_PreviewTab](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/99b17dda-ef39-4255-a4e6-0ff4c3c30fb8)
