@@ -1,12 +1,3 @@
-# Table of Contents
-
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
-- [Citation](#citation)
-
 # Introduction
 SpRĪT (HVSR): Spectral Ratio Investigation Toolset (Horizontal Vertical Spectral Ratio)
 
@@ -25,7 +16,7 @@ Sprit may be installed from the [pypi repository](https://pypi.org/project/sprit
 
 `pip install sprit`
 
-The sprit package is in active development.  If sprit is already installed and/or you would like to ensure you have the most up-to-date release, add the `--upgrade` argument (`pip install sprit --upgrade`) to ensure you have the latest version.
+The sprit package is in active development.  If sprit is already installed and/or you would like to ensure you have the most up-to-date release, add the `--upgrade` argument (`pip install sprit --upgrade`) to ensure you have the latest version. If there are prerelease versions newer than the most recent stable version, you can also use the `--pre` flag to try those out. `pip install sprit --pre`
 
 It is recommended to perform this task this in a virtual environment. For information on creating virtual environments in python, see [this page](https://docs.python.org/3/library/venv.html). For the creation of anaconda environments, see [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html). Note that it is not officially recommended to use pip repositories in anaconda environments, but it often works without any issues. Inclusion of sprit in the conda-forge repository is expected to be completed soon.
 
@@ -48,9 +39,12 @@ Also see more information at the API Documentation page [here](https://rjbalikia
 This package is still a work in progress. Any feedback is appreciated, but may not be able to be implemented. Please consult the [Troubleshooting](https://github.com/RJbalikian/SPRIT-HVSR/wiki/Troubleshooting) wiki page, then use the Issues tab to report any issues.
 
 # Citation
-If you use the sprit package in your research, please use the following citation:
+If you use the sprit package in your research, please use one of the following citations:
 
 `Riley Balikian, Hongyu Xaio, Alexandra Sanchez. SPRIT HVSR: An open-source software package for processing, analyzing, and visualizing ambient seismic vibrations. Proceedings of the Geological Society of America, 2023. Pittsburgh, PA.`
+
+For the software itself:
+`Riley Balikian. (2024). RJbalikian/SPRIT-HVSR: SpRIT HVSR Initial Release (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.11035542`
 
 # License
 
