@@ -2,7 +2,7 @@
 
 flowchart TD
 
-    subgraph inst_inputs
+    subgraph inst_inputs["Instrument Paramaters"]
         direction TB
 
         site
@@ -14,7 +14,7 @@ flowchart TD
         metapath
     end
 
-    subgraph acqDT
+    subgraph acqDT["Acquisition Date/time Parameters"]
         direction TB
 
         acq_date
@@ -23,7 +23,7 @@ flowchart TD
         tzone
     end
 
-    subgraph acqLoc
+    subgraph acqLoc["Acquisition Location Parameters"]
         direction TB
 
         xcoord
@@ -35,16 +35,16 @@ flowchart TD
         depth
     end
 
-    subgraph procParams
+    subgraph procParams["Processing Parameters"]
         direction TB
+
         hvsr_band
         peak_freq_range
         processing_parameters
     end
 
-    subgraph IP["Input Parameters"]
+    subgraph IP["Input Parameters [input_params()]"]
         direction LR
-
         
         inst_inputs
         acqDT
@@ -52,7 +52,7 @@ flowchart TD
         procParams
     end
 
-    subgraph FD["Fetch Data"]
+    subgraph FD["Fetch Data [fetch_data()]"]
         direction TB
 
         source
@@ -64,14 +64,14 @@ flowchart TD
         plot_input_stream
     end
 
-    subgraph CA["Calculate Azimuth"]
+    subgraph CA["Calculate Azimuth [calculate_azimuth()]"]
         azimuth_angle
         azimuth_type
         azimuth_unit
         show_az_plot
     end
 
-    subgraph RN["Remove Noise"]
+    subgraph RN["Remove Noise [remove_noise()]"]
         remove_method
         sat_percent
         noise_percent
@@ -85,8 +85,9 @@ flowchart TD
         show_stalta_plot
     end
 
-    subgraph PPSD["obspy...PPSD"]
+    subgraph PPSD["obspy...PPSD Arguments"]
         direction TB
+
         stats
         metadata
         skip_on_gaps
@@ -99,13 +100,16 @@ flowchart TD
         period_limits
     end
 
-    subgraph GP["Generate PPSDs"]
+    subgraph GP["Generate PPSDs [generate_ppsds()]"]
         direction LR
+
         azimuthal_ppsds
         PPSD
     end
 
-    subgraph PH["Process HVSR"]
+    subgraph PH["Process HVSR [process_hvsr()]"]
+        direction TB
+
         method
         smooth
         freq_smooth
@@ -114,21 +118,21 @@ flowchart TD
         outlier_curve_rmse_percentile
     end
 
-    subgraph ROC["Remove Outlier Curves"]
+    subgraph ROC["Remove Outlier Curves [remove_outlier_curves()]"]
         rmse_thresh
         use_percentile
         use_hv_curve
         show_outlier_plot
     end
 
-    subgraph CP["Check Peaks"]
+    subgraph CP["Check Peaks [check_peaks()]"]
         hvsr_band_cp["hvsr_band"]
         peak_selection
         peak_freq_range_cp["peak_freq_range"]
         azimuth
     end
 
-    subgraph GR["Get Report"]
+    subgraph GR["Get Report [get_report()]"]
         plot_type
         azimuth_gr["azimuth"]
         csv_overwrite_opt
@@ -137,10 +141,16 @@ flowchart TD
         export_path_GR["export_path"]
     end
 
-    subgraph EX["Exports"]
+    subgraph EX["Exports [export()]"]
         ext
         export_path_EX["export_path"]
         
+    end
+
+    subgraph reportTypes["Report Types"]
+        HV_Plot[("HV Plot")]
+        CSV_Report[("CSV Table")]
+        Print_Report[("Print Report")]
     end
 
     data[("Data\n(Ambient Seismic Data)")]
@@ -150,14 +160,14 @@ flowchart TD
     instResp-->IP
 
     IP-->FD
-    FD-.->CA
-    FD-.->RN
-    CA-.->RN
+    FD-.Optional.->CA
+    FD-.Optional.->RN
+    CA-.Optional.->RN
     CA-.->GP
     RN-.->GP
     FD-.->GP
     GP-->PH
-    PH-.->ROC
+    PH-.Optional.->ROC
     ROC-.->CP
     PH-.->CP
     CP-->GR
@@ -169,9 +179,4 @@ flowchart TD
     export_path_GR-.->reportTypes
     report_format-.->reportTypes
 
-    subgraph reportTypes["Report Types"]
-        HV_Plot[("HV Plot")]
-        CSV_Report[("CSV Table")]
-        Print_Report[("Print Report")]
-    end
 ```
