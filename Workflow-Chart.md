@@ -62,9 +62,14 @@ flowchart TD
         detrend_order
         update_metadata
         plot_input_stream
-
     end
 
+    subgraph CA["Calculate Azimuth"]
+        azimuth_angle
+        azimuth_type
+        azimuth_unit
+        show_az_plot
+    end
 
     subgraph RN["Remove Noise"]
         remove_method
@@ -145,13 +150,18 @@ flowchart TD
     instResp-->IP
 
     IP-->FD
-    FD-->RN
-    RN-->GP
+    FD-.->CA
+    FD-.->RN
+    CA-.->RN
+    CA-.->GP
+    RN-.->GP
+    FD-.->GP
     GP-->PH
-    PH-->ROC
-    ROC-->CP
+    PH-.->ROC
+    ROC-.->CP
+    PH-.->CP
     CP-->GR
-    GR-->EX
+    GR-.->EX
     EX-.->exportedData[("'Pickled' Data File")]
     EX-.->expProcSettings[("Processing Settings")]
     EX-.->expInstSettings[("Instrument Settings")]
