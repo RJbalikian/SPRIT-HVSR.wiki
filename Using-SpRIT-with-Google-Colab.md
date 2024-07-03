@@ -110,7 +110,7 @@ In jupyter notebooks, if you run a code cell with only: `hvsrData.CSV_Report`, i
 
 The print report is not exportable but can be copy/pasted as desired and can be accessed using `hvsrData.Print_Report` For this to format correctly in a jupyter notebook, you will need to use the command `print(hvsrData.Print_Report)`
 
-![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/de0f9acc-402b-4a9b-aff1-f1427b7d4527)
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/87e4ce48-002d-4a27-ad3c-b19e2b12a9e4)
 
 The plot (and the print report) will appear as an output in the jupyter notebook by default when running `sprit.run()`. In this case, you can simply right click the plot and save the image to your local computer. 
 
