@@ -82,4 +82,4 @@ The home directory is "/content". You can right click on any file to copy its fi
 See the [SpRIT documentation[(https://sprit.readthedocs.io/en/latest/) for more information on the SpRIT package and the sprit.run() function. You can also use the python command `help()` for any function. For example, `help(sprit.run)`
  
 # Examples
-An example Google Colab notebook can be viewed [here](https://colab.research.google.com/drive/1iEyJclHPmeuOWTkYYteukYr4sfk1LmFH?usp=sharing)
+An example Google Colab notebook can be viewed [here](https://colab.research.google.com/drive/1iEyJclHPmeuOWTkYYteukYr4sfk1LmFH?usp=sharing). This notebook has several examples for how to use SpRIT to process HVSR data.
