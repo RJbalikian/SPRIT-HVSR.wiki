@@ -33,7 +33,7 @@ After you do this, you can open any folder in your Google Drive and create a col
 ![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/2c152788-f6ac-4f9e-aec7-e0962f74b12c)
 
 ## Step 2. Start a Colab Runtime
-You can open a link to a Colab notebook or create your own. The first step is to create a code cell. 
+You can open a link to a Colab notebook or create your own. The first step is to create a code cell. This may have already been completed for you.
 
 ![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/0b5d42fd-66b3-440e-88be-15b723682488)
 
