@@ -106,9 +106,15 @@ If you export the CSV_Report using the `.to_csv()` method, this only saves a .cs
 
 In jupyter notebooks, if you run a code cell with only: `hvsrData.CSV_Report`, it will show an interactive table. You can also copy this and paste it into (for example) a local excel file where you are working on all data for a particular project. 
 
-The print report is not exportable but can be copy/pasted as desired and can be accessed using `hvsrData.Print_Report`
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/5d822945-18d6-4fc3-88e1-1183e69eb94a)
+
+The print report is not exportable but can be copy/pasted as desired and can be accessed using `hvsrData.Print_Report` For this to format correctly in a jupyter notebook, you will need to use the command `print(hvsrData.Print_Report)`
+
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/de0f9acc-402b-4a9b-aff1-f1427b7d4527)
 
 The plot (and the print report) will appear as an output in the jupyter notebook by default when running `sprit.run()`. In this case, you can simply right click the plot and save the image to your local computer. 
+
+![image](https://github.com/RJbalikian/SPRIT-HVSR/assets/46536937/3a5f346f-fdce-411c-9e74-6eaf2f0b7a26)
 
 Finally, you can save the entire HVSRData object to a file using the `.export()` method. With your `hvsrData` variable, the following line of code will exoprt a .hvsr file containing all the information mentioned above, and more (including the raw seismic data).
 
