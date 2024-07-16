@@ -11,6 +11,9 @@ That version is intended to read data from the IRIS Data Management Center (DMC)
 
 For guidelines on acquisition, processing, and interpration of H/V data, see: http://sesame.geopsy.org/Papers/HV_User_Guidelines.pdf.
 
+# Documentation
+* ## [API Documentation](https://sprit.readthedocs.io/en/latest/)
+
 # Installation
 Sprit may be installed from the [pypi repository](https://pypi.org/project/sprit/) using the pip command in a command line terminal:
 
