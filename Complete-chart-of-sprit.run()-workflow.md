@@ -63,10 +63,10 @@ flowchart TD
         direction TB
 
         source
-        trim_dir
-        export_format
+        data_export_path
+        data_export_format
         detrend
-        detrend_order
+        detrend_options
         update_metadata
         plot_input_stream
     end
@@ -80,11 +80,15 @@ flowchart TD
 
     subgraph RN["Remove Noise [remove_noise()]"]
         remove_method
+        processing_window
         sat_percent
         noise_percent
         sta
         lta
         stalta_thresh
+        std_ratio_thresh
+        std_window_size
+        min_std_win
         warmup_time
         cooldown_time
         min_win_size
@@ -107,17 +111,26 @@ flowchart TD
         period_limits
     end
 
-    subgraph GP["Generate PPSDs [generate_ppsds()]"]
+    subgraph GP["Generate PSDs [generate_psds()]"]
         direction LR
 
-        azimuthal_ppsds
+        window_length
+        overlap_pct
+        window_type
+        window_length_method
+        skip_on_gaps
+        num_freq_bins
+        obspy_ppsds
+        azimuthal_psds
+        plot_psds
+        obspy_ppsd_kwargs
         PPSD
     end
 
     subgraph PH["Process HVSR [process_hvsr()]"]
         direction TB
 
-        method
+        horizontal_method
         smooth
         freq_smooth
         f_smooth_width
