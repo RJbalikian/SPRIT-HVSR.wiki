@@ -60,7 +60,15 @@ import sprit
 hvsrData = sprit.run(input_data="/path/to/your/hvsr_data_file.mseed")
 ```
 
-> NOTE: It is recommended to specify the following parameters as well: `project`, `xcoord`, `ycoord`, `input_crs`, `elevation`, `elev_unit`. See [here](https://sprit.readthedocs.io/en/latest/sprit.html#sprit.input_params) for more information on those parameters.
+> NOTE: It is recommended to specify the following parameters whenever processing data using any method in SpRIT to ensure the primary metadata is saved to the [`HVSRData` object](https://sprit.readthedocs.io/en/latest/sprit.html#sprit.HVSRData): 
+> * `site` (defaults to "HVSRSite")
+> * `project` (no default)
+> * `xcoord`
+> * `ycoord`
+> * `input_crs` anything can the can be read by pyproj's [`from_user_input()`](https://pyproj4.github.io/pyproj/dev/api/crs/crs.html#pyproj.crs.CRS.from_user_input) function
+> * `elevation`
+> * `elev_unit`
+> See [here](https://sprit.readthedocs.io/en/latest/sprit.html#sprit.input_params) for more information on those parameters.
 
 ## Data from Shake archive
 Data that is in the format as exported from the Raspberry Shake (one file per channel per day in separate subdirectories) can be extracted and processed using the `source="raw"` specification in combination with `instrument="raspberry shake"`.
@@ -83,4 +91,18 @@ hvsrData = sprit.run(input_data="/path/to/your/shake/station/directory/",
 ```
 
 ## Data into single directory
-[information forthcoming]
+In some cases, it may be easier to move the three files associated with different channels from the same day into a single directory. In this case, you can use the `source="directory"` option. This is similar to the `source="raw"` option, except that all three channels' files are in the same directory.
+
+```python
+import sprit
+hvsrData = sprit.run(input_data="/path/to/directory/where/you/placed/the/three/channel/files/",
+    source="directory",
+    instrument="raspberry shake",
+    station="RS000",
+    acq_date="2025-01-01",
+    starttime="12:00",
+    endtime="13:00",
+    data_export_path= "/path/to/export/directory/"
+)
+```
+
