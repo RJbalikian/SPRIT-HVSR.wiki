@@ -65,5 +65,22 @@ hvsrData = sprit.run(input_data="/path/to/your/hvsr_data_file.mseed")
 ## Data from Shake archive
 Data that is in the format as exported from the Raspberry Shake (one file per channel per day in separate subdirectories) can be extracted and processed using the `source="raw"` specification in combination with `instrument="raspberry shake"`.
 
+In this case, the `input_data` parameter should be set to the file path of the directory named for the station (this directory should contain three subdirectories called `EHE.D`, `EHN.D`, `EHZ.D`, which each contain one file per day (the last three characters of the filenames will be the day of the year, and the files are in MiniSEED format, but do not have the .mseed extension).
+
+You will need to specify several parameters when reading "raw" Raspberry Shake data in this way: `station`, `acq_date`, `starttime`, and `endtime`. There are various other parameters that may be helpful to specify. For example, specifying a directory filepath for the `data_export_path` parameter will export your site data as a self-contained MiniSEED file. The following is a minimal example of data processed in this way.
+
+```python
+import sprit
+hvsrData = sprit.run(input_data="/path/to/your/shake/station/directory/",
+    source="raw",
+    station="RS000",
+    acq_date="2025-01-01",
+    starttime="12:00",
+    endtime="13:00",
+   
+ data_export_path="/path/to/export/directory/"
+)
+```
+
 ## Data into single directory
 [information forthcoming]
