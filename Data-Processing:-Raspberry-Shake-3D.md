@@ -11,10 +11,35 @@ The basic summary for processing data from a Raspberry Shake 3D instrument is ou
 >     * Process data directly from a copy of the on-board, [BUD-formatted](https://ds.iris.edu/ds/newsletter/vol3/no3/249/bud-an-online-buffer-of-uniform-data-and-how-it-works/) archive.
  
 # Data export
-## FileZilla
-[information forthcoming]
+Several options for downloading data from your Raspberry Shake are included in the [Raspberry Shake Manual](https://manual.raspberryshake.org/download.html?#from-the-raspberry-shake). Some of these methods are highlighed here as well.
 
-## Secure Copy Protocol (SCP) command-line tool
+## FileZilla
+FileZilla is an open source software that supports FTP, FTPS and SFTP protocols for transferring files between computers. You can download FileZilla [here](https://filezilla-project.org/download.php)
+
+After downloading/installing FileZilla, make sure you are connected to your Raspberry Shake (either directly via an ethernet cable or by connecting to the same network). Then, enter the following along the top bar:
+
+* Host: rs.local
+* Username: myshake
+* Password: <your password>
+* Port: 22
+
+![image](https://github.com/user-attachments/assets/8cd43ba1-ae6e-41d9-8206-8b89f8b085f6)
+
+Then click the "Quickconnect" button. 
+
+On the left-side panels, you will see the directory tree and files for your local system. In the right panels, you will see the directory tree and files for the Raspberry Shake. Your data is located at the following filepath on the shake:
+
+`/opt/data/archive/{YEAR}/AM/{STATION}/EH?.D/"`
+
+> NOTE: {YEAR}, {STATION}, and EH? will be replaced with their respective values (there are three channel directories: EHZ.D, EHE.D, EHN.D
+
+In order to get into the "/opt" folder (and the other root-level folders), you may need to double click on the top-most folder with a question-mark symbol (?) on it.
+
+Click the folder from which you wish to copy files/folders to open it in the bottom-right panel. Also select the local PC folder to which you wish to copy the files on the left panel. Drag the files from the bottom-right panel and drop them in the bottom-left panel to copy the files from the Raspberry Shake to your PC.
+
+## Secure Copy Protocol (SCP) command
+Open PowerShell (on Windows) or the terminal (Linux) 
+
 ```shell scp -r "myshake@rs.local:/opt/data/archive/YEAR/AM/STATION" "/path/to/directory/on/your/PC/"```
 
 ## Copying Data acquired using HVSR Script
