@@ -77,8 +77,7 @@ hvsrData = sprit.run(input_data="/path/to/your/shake/station/directory/",
     acq_date="2025-01-01",
     starttime="12:00",
     endtime="13:00",
-   
- data_export_path="/path/to/export/directory/"
+    data_export_path= "/path/to/export/directory/"
 )
 ```
 
