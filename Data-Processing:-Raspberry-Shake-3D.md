@@ -53,15 +53,17 @@ You can use either method described above (FileZilla or the `scp` command) to co
 
 # Data processing
 ## Data from HVSR Script
-When data has been saved/combined using the HVSR script, you will already have a complete file that can be used for processing. In this case, the default value for the `source` parameter (`source="file"`) will be used, so that does not need to be specified, nor does the instrument. You can enter the values for the `network`, `station`, and `channels` parameters, but these will be read from the file itself in any case. An example of how to process data in this way is shown below:
+When data has been saved/combined using the HVSR script, you will already have a complete file that can be used for processing. In this case, the default value for the `source` parameter (`source="file"`) will be used, so that does not need to be specified, nor does the instrument. You can enter the values for the `network`, `station`, and `channels` parameters, but these will be read from the file itself in any case. A minimal working example of how to process data in this way is shown below:
 
 ```python
 import sprit
 hvsrData = sprit.run(input_data="/path/to/your/hvsr_data_file.mseed")
 ```
 
+> NOTE: It is recommended to specify the following parameters as well: `project`, `xcoord`, `ycoord`, `input_crs`, `elevation`, `elev_unit`. See [here](https://sprit.readthedocs.io/en/latest/sprit.html#sprit.input_params) for more information on those parameters.
+
 ## Data from Shake archive
-[information forthcoming]
+Data that is in the format as exported from the Raspberry Shake (one file per channel per day in separate subdirectories) can be extracted and processed using the `source="raw"` specification in combination with `instrument="raspberry shake"`.
 
 ## Data into single directory
 [information forthcoming]
