@@ -38,16 +38,27 @@ In order to get into the "/opt" folder (and the other root-level folders), you m
 Click the folder from which you wish to copy files/folders to open it in the bottom-right panel. Also select the local PC folder to which you wish to copy the files on the left panel. Drag the files from the bottom-right panel and drop them in the bottom-left panel to copy the files from the Raspberry Shake to your PC.
 
 ## Secure Copy Protocol (SCP) command
-Open PowerShell (on Windows) or the terminal (Linux) 
+Open PowerShell (on Windows) or the terminal (Linux). Enter the following command:
 
-```shell scp -r "myshake@rs.local:/opt/data/archive/YEAR/AM/STATION" "/path/to/directory/on/your/PC/"```
+```shell scp -r "myshake@rs.local:/opt/data/archive/<YEAR>/AM/<STATION>" "/path/to/directory/on/your/PC/"```
 
+> NOTE: Replace <YEAR> and <STATION> with the year the data was acquired and the name of the station. Also replace "/path/to/directory/on/your/PC/" with the filepath of the directory to which you would like to copy files on your PC.
+
+After you run this command you will be asked to enter the password for your shake.
+
+The -r option of the `scp` command tells it to copy "recursively" (i.e., all the files in the directory as well as all files in the directories contained in the specified directory.
+ 
 ## Copying Data acquired using HVSR Script
-[information forthcoming]
+You can use either method described above (FileZilla or the `scp` command) to copy files directly from the directory to which the HVSR script saves the individual HVSR site files. Usually, this is `/opt/hvsr/data`.
 
 # Data processing
 ## Data from HVSR Script
-[information forthcoming]
+When data has been saved/combined using the HVSR script, you will already have a complete file that can be used for processing. In this case, the default value for the `source` parameter (`source="file"`) will be used, so that does not need to be specified, nor does the instrument. You can enter the values for the `network`, `station`, and `channels` parameters, but these will be read from the file itself in any case. An example of how to process data in this way is shown below:
+
+```python
+import sprit
+hvsrData = sprit.run(input_data="/path/to/your/hvsr_data_file.mseed")
+```
 
 ## Data from Shake archive
 [information forthcoming]
