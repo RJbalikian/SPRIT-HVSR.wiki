@@ -73,6 +73,7 @@ You will need to specify several parameters when reading "raw" Raspberry Shake d
 import sprit
 hvsrData = sprit.run(input_data="/path/to/your/shake/station/directory/",
     source="raw",
+    instrument="raspberry shake",
     station="RS000",
     acq_date="2025-01-01",
     starttime="12:00",
