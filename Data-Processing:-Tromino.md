@@ -35,6 +35,10 @@ These should then be populated in your database, one trace per record/line/row. 
 
 
 ## Processing Tromino 3G+ Data in SpRIT
+> Note: You may use the SpRIT (web) app to process Tromino data. 
+> To do so, visit the [SpRIT Web app](https://sprithvsr.streamlit.app) or run the streamlit GUI from your local computer.
+> Instructions for either method of app access are located at the SpRIT app wiki/tutorial [here](https://github.com/RJbalikian/sprit-streamlit/wiki).
+
 Processing Tromino data in SpRIT is relatively straightforward. Currently, only Tromino Yellow (3G+) and Tromino Blue have been tested, and both are experimental.
 
 To process the data, simply use the `sprit.run()` function as below:
