@@ -40,7 +40,9 @@ Click the folder from which you wish to copy files/folders to open it in the bot
 ## Secure Copy Protocol (SCP) command
 Open PowerShell (on Windows) or the terminal (Linux). Enter the following command:
 
-```shell scp -r "myshake@rs.local:/opt/data/archive/<YEAR>/AM/<STATION>" "/path/to/directory/on/your/PC/"```
+```bash 
+scp -r "myshake@rs.local:/opt/data/archive/<YEAR>/AM/<STATION>" "/path/to/directory/on/your/PC/"
+```
 
 > NOTE: Replace <YEAR> and <STATION> with the year the data was acquired and the name of the station. Also replace "/path/to/directory/on/your/PC/" with the filepath of the directory to which you would like to copy files on your PC.
 
